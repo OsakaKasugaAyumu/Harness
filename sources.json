@@ -1,0 +1,1511 @@
+{
+  "hax": {
+    "repo": "OleksandrChekhovskyi/hax",
+    "commit": "3934a1c744c6a219dace95d3543be71fad3eca4d",
+    "files": [
+      {
+        "file": "001_buf.h",
+        "original": "src/buf.h",
+        "stage": 1,
+        "category": "延伸",
+        "code": 15,
+        "includes": [],
+        "external": [],
+        "lines": [
+          8,
+          20
+        ]
+      },
+      {
+        "file": "002_buf.c",
+        "original": "src/buf.c",
+        "stage": 1,
+        "category": "延伸",
+        "code": 57,
+        "includes": [
+          "001_buf.h"
+        ],
+        "external": [
+          "xalloc.h"
+        ],
+        "lines": [
+          23,
+          40,
+          63
+        ]
+      },
+      {
+        "file": "003_item.h",
+        "original": "src/item.h",
+        "stage": 1,
+        "category": "核心",
+        "code": 92,
+        "includes": [],
+        "external": [],
+        "lines": [
+          11,
+          26,
+          49
+        ]
+      },
+      {
+        "file": "004_item.c",
+        "original": "src/item.c",
+        "stage": 1,
+        "category": "核心",
+        "code": 118,
+        "includes": [
+          "003_item.h"
+        ],
+        "external": [
+          "xalloc.h"
+        ],
+        "lines": [
+          81,
+          107
+        ]
+      },
+      {
+        "file": "005_tool_schema.h",
+        "original": "src/tool_schema.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 22,
+        "includes": [],
+        "external": [],
+        "lines": [
+          10,
+          21
+        ]
+      },
+      {
+        "file": "006_tool_schema.c",
+        "original": "src/tool_schema.c",
+        "stage": 2,
+        "category": "延伸",
+        "code": 36,
+        "includes": [
+          "005_tool_schema.h"
+        ],
+        "external": [],
+        "lines": [
+          7,
+          41
+        ]
+      },
+      {
+        "file": "007_tool.h",
+        "original": "src/tool.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 47,
+        "includes": [
+          "003_item.h",
+          "005_tool_schema.h"
+        ],
+        "external": [],
+        "lines": [
+          13,
+          60
+        ]
+      },
+      {
+        "file": "008_provider.h",
+        "original": "src/provider.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 162,
+        "includes": [
+          "003_item.h"
+        ],
+        "external": [
+          "catalog.h",
+          "effort.h",
+          "transport/api_error.h",
+          "transport/http.h"
+        ],
+        "lines": [
+          42,
+          55,
+          203
+        ]
+      },
+      {
+        "file": "009_provider.c",
+        "original": "src/provider.c",
+        "stage": 2,
+        "category": "延伸",
+        "code": 136,
+        "includes": [
+          "008_provider.h",
+          "003_item.h"
+        ],
+        "external": [
+          "xalloc.h",
+          "text/json_scan.h"
+        ],
+        "lines": [
+          127,
+          135,
+          140
+        ]
+      },
+      {
+        "file": "010_turn.h",
+        "original": "src/turn.h",
+        "stage": 3,
+        "category": "核心",
+        "code": 34,
+        "includes": [
+          "001_buf.h",
+          "008_provider.h"
+        ],
+        "external": [],
+        "lines": [
+          12,
+          20
+        ]
+      },
+      {
+        "file": "011_turn.c",
+        "original": "src/turn.c",
+        "stage": 3,
+        "category": "核心",
+        "code": 212,
+        "includes": [
+          "010_turn.h",
+          "001_buf.h",
+          "003_item.h",
+          "008_provider.h"
+        ],
+        "external": [
+          "xalloc.h"
+        ],
+        "lines": [
+          182,
+          140,
+          155,
+          46
+        ]
+      },
+      {
+        "file": "012_chat_events.h",
+        "original": "src/providers/chat_events.h",
+        "stage": 3,
+        "category": "延伸",
+        "code": 41,
+        "includes": [
+          "001_buf.h",
+          "008_provider.h"
+        ],
+        "external": [],
+        "lines": [
+          13,
+          22
+        ]
+      },
+      {
+        "file": "013_chat_events.c",
+        "original": "src/providers/chat_events.c",
+        "stage": 3,
+        "category": "延伸",
+        "code": 477,
+        "includes": [
+          "012_chat_events.h",
+          "001_buf.h",
+          "008_provider.h"
+        ],
+        "external": [
+          "xalloc.h"
+        ],
+        "lines": [
+          518,
+          490,
+          555
+        ]
+      },
+      {
+        "file": "014_agent_usage.h",
+        "original": "src/agent_usage.h",
+        "stage": 3,
+        "category": "延伸",
+        "code": 28,
+        "includes": [
+          "008_provider.h"
+        ],
+        "external": [],
+        "lines": [
+          16,
+          28
+        ]
+      },
+      {
+        "file": "015_agent_usage.c",
+        "original": "src/agent_usage.c",
+        "stage": 3,
+        "category": "延伸",
+        "code": 139,
+        "includes": [
+          "014_agent_usage.h",
+          "003_item.h",
+          "008_provider.h"
+        ],
+        "external": [
+          "catalog.h",
+          "model_meta.h",
+          "xalloc.h",
+          "system/clock.h"
+        ],
+        "lines": [
+          21,
+          27,
+          118
+        ]
+      },
+      {
+        "file": "016_agent_stream.h",
+        "original": "src/agent_stream.h",
+        "stage": 3,
+        "category": "核心",
+        "code": 29,
+        "includes": [
+          "014_agent_usage.h",
+          "008_provider.h",
+          "010_turn.h"
+        ],
+        "external": [
+          "transport/api_error.h"
+        ],
+        "lines": [
+          25,
+          42
+        ]
+      },
+      {
+        "file": "017_agent_stream.c",
+        "original": "src/agent_stream.c",
+        "stage": 3,
+        "category": "核心",
+        "code": 110,
+        "includes": [
+          "016_agent_stream.h",
+          "014_agent_usage.h",
+          "003_item.h",
+          "008_provider.h",
+          "010_turn.h"
+        ],
+        "external": [
+          "xalloc.h",
+          "transport/api_error.h"
+        ],
+        "lines": [
+          40,
+          73,
+          124
+        ]
+      },
+      {
+        "file": "018_session.h",
+        "original": "src/session.h",
+        "stage": 4,
+        "category": "延伸",
+        "code": 87,
+        "includes": [
+          "003_item.h"
+        ],
+        "external": [],
+        "lines": [
+          23,
+          132,
+          152
+        ]
+      },
+      {
+        "file": "019_session.c",
+        "original": "src/session.c",
+        "stage": 4,
+        "category": "延伸",
+        "code": 1264,
+        "includes": [
+          "018_session.h",
+          "003_item.h"
+        ],
+        "external": [
+          "config.h",
+          "diag.h",
+          "session_prune.h",
+          "version.h",
+          "xalloc.h",
+          "system/fs.h",
+          "system/git.h",
+          "system/path.h",
+          "system/rand.h",
+          "text/display_safe.h",
+          "text/width.h"
+        ],
+        "lines": [
+          499,
+          518,
+          1212
+        ]
+      },
+      {
+        "file": "020_agent_core.h",
+        "original": "src/agent_core.h",
+        "stage": 4,
+        "category": "核心",
+        "code": 99,
+        "includes": [
+          "016_agent_stream.h",
+          "008_provider.h",
+          "007_tool.h"
+        ],
+        "external": [],
+        "lines": [
+          54,
+          118,
+          209
+        ]
+      },
+      {
+        "file": "021_agent_core.c",
+        "original": "src/agent_core.c",
+        "stage": 4,
+        "category": "核心",
+        "code": 572,
+        "includes": [
+          "020_agent_core.h",
+          "016_agent_stream.h",
+          "014_agent_usage.h",
+          "001_buf.h",
+          "003_item.h",
+          "008_provider.h",
+          "018_session.h",
+          "007_tool.h",
+          "010_turn.h"
+        ],
+        "external": [
+          "agent_env.h",
+          "config.h",
+          "diag.h",
+          "effort.h",
+          "model_meta.h",
+          "transcript.h",
+          "xalloc.h",
+          "providers/registry.h",
+          "terminal/interrupt.h",
+          "tools/bash_env.h",
+          "tools/task_registry.h"
+        ],
+        "lines": [
+          81,
+          369,
+          616,
+          433
+        ]
+      },
+      {
+        "file": "022_agent_tool.h",
+        "original": "src/agent_tool.h",
+        "stage": 4,
+        "category": "核心",
+        "code": 18,
+        "includes": [
+          "003_item.h",
+          "007_tool.h"
+        ],
+        "external": [],
+        "lines": [
+          10,
+          18
+        ]
+      },
+      {
+        "file": "023_agent_tool.c",
+        "original": "src/agent_tool.c",
+        "stage": 4,
+        "category": "核心",
+        "code": 89,
+        "includes": [
+          "022_agent_tool.h",
+          "020_agent_core.h",
+          "003_item.h",
+          "007_tool.h"
+        ],
+        "external": [
+          "xalloc.h",
+          "render/ctrl_strip.h"
+        ],
+        "lines": [
+          14,
+          33,
+          41,
+          64
+        ]
+      },
+      {
+        "file": "024_compact_text.h",
+        "original": "src/compact_text.h",
+        "stage": 5,
+        "category": "延伸",
+        "code": 12,
+        "includes": [],
+        "external": [],
+        "lines": [
+          12,
+          21
+        ]
+      },
+      {
+        "file": "025_compact_text.c",
+        "original": "src/compact_text.c",
+        "stage": 5,
+        "category": "延伸",
+        "code": 295,
+        "includes": [
+          "024_compact_text.h",
+          "001_buf.h",
+          "003_item.h"
+        ],
+        "external": [
+          "xalloc.h",
+          "text/utf8.h",
+          "tools/output_cap.h"
+        ],
+        "lines": [
+          224,
+          275,
+          297
+        ]
+      },
+      {
+        "file": "026_compact.h",
+        "original": "src/compact.h",
+        "stage": 5,
+        "category": "延伸",
+        "code": 49,
+        "includes": [
+          "016_agent_stream.h",
+          "008_provider.h"
+        ],
+        "external": [],
+        "lines": [
+          81,
+          39,
+          74
+        ]
+      },
+      {
+        "file": "027_compact.c",
+        "original": "src/compact.c",
+        "stage": 5,
+        "category": "延伸",
+        "code": 410,
+        "includes": [
+          "026_compact.h",
+          "020_agent_core.h",
+          "016_agent_stream.h",
+          "014_agent_usage.h",
+          "024_compact_text.h",
+          "003_item.h",
+          "008_provider.h",
+          "018_session.h",
+          "010_turn.h"
+        ],
+        "external": [
+          "config.h",
+          "model_meta.h",
+          "xalloc.h"
+        ],
+        "lines": [
+          110,
+          363,
+          382,
+          412
+        ]
+      },
+      {
+        "file": "028_agent_loop.h",
+        "original": "src/agent_loop.h",
+        "stage": 6,
+        "category": "核心",
+        "code": 69,
+        "includes": [
+          "020_agent_core.h",
+          "016_agent_stream.h",
+          "026_compact.h",
+          "008_provider.h"
+        ],
+        "external": [],
+        "lines": [
+          56,
+          89,
+          114
+        ]
+      },
+      {
+        "file": "029_agent_loop.c",
+        "original": "src/agent_loop.c",
+        "stage": 6,
+        "category": "核心",
+        "code": 347,
+        "includes": [
+          "028_agent_loop.h",
+          "020_agent_core.h",
+          "016_agent_stream.h",
+          "022_agent_tool.h",
+          "014_agent_usage.h",
+          "026_compact.h",
+          "003_item.h",
+          "008_provider.h",
+          "018_session.h",
+          "007_tool.h",
+          "010_turn.h"
+        ],
+        "external": [
+          "model_meta.h",
+          "transcript.h",
+          "xalloc.h",
+          "system/keepawake.h",
+          "tools/task_registry.h"
+        ],
+        "lines": [
+          250,
+          382,
+          147,
+          56,
+          222
+        ]
+      },
+      {
+        "file": "030_mock.h",
+        "original": "src/providers/mock.h",
+        "stage": 7,
+        "category": "延伸",
+        "code": 6,
+        "includes": [
+          "008_provider.h"
+        ],
+        "external": [],
+        "lines": [
+          11
+        ]
+      },
+      {
+        "file": "031_mock.c",
+        "original": "src/providers/mock.c",
+        "stage": 7,
+        "category": "延伸",
+        "code": 593,
+        "includes": [
+          "030_mock.h",
+          "001_buf.h",
+          "003_item.h",
+          "008_provider.h",
+          "005_tool_schema.h"
+        ],
+        "external": [
+          "config.h",
+          "model_meta.h",
+          "xalloc.h",
+          "providers/registry.h",
+          "system/rand.h",
+          "text/utf8.h",
+          "transport/api_error.h",
+          "transport/http.h"
+        ],
+        "lines": [
+          637,
+          683
+        ]
+      },
+      {
+        "file": "032_test_turn.c",
+        "original": "tests/test_turn.c",
+        "stage": 7,
+        "category": "测试",
+        "code": 507,
+        "includes": [
+          "003_item.h",
+          "008_provider.h",
+          "010_turn.h"
+        ],
+        "external": [
+          "harness.h"
+        ],
+        "lines": [
+          126,
+          148,
+          339
+        ]
+      },
+      {
+        "file": "033_test_agent_loop.c",
+        "original": "tests/test_agent_loop.c",
+        "stage": 7,
+        "category": "测试",
+        "code": 1314,
+        "includes": [
+          "020_agent_core.h",
+          "028_agent_loop.h",
+          "016_agent_stream.h",
+          "022_agent_tool.h",
+          "026_compact.h",
+          "003_item.h",
+          "008_provider.h",
+          "018_session.h",
+          "007_tool.h",
+          "010_turn.h"
+        ],
+        "external": [
+          "config.h",
+          "harness.h",
+          "xalloc.h",
+          "tools/task_registry.h",
+          "transport/api_error.h",
+          "transport/http.h"
+        ],
+        "lines": [
+          213,
+          355
+        ]
+      }
+    ]
+  },
+  "agentc": {
+    "repo": "abird-ai/agentc",
+    "commit": "53292014c08bd71a7f95104f79003dc0e7e015a5",
+    "files": [
+      {
+        "file": "001_limits.h",
+        "original": "src/base/limits.h",
+        "stage": 1,
+        "category": "延伸",
+        "code": 93,
+        "includes": [],
+        "external": [],
+        "lines": [
+          12,
+          17,
+          20
+        ]
+      },
+      {
+        "file": "002_agentc.h",
+        "original": "include/agentc.h",
+        "stage": 1,
+        "category": "延伸",
+        "code": 106,
+        "includes": [],
+        "external": [
+          "version.h"
+        ],
+        "lines": [
+          23,
+          35,
+          49
+        ]
+      },
+      {
+        "file": "003_wire.h",
+        "original": "include/wire.h",
+        "stage": 1,
+        "category": "延伸",
+        "code": 88,
+        "includes": [
+          "002_agentc.h",
+          "001_limits.h"
+        ],
+        "external": [
+          "net.h"
+        ],
+        "lines": [
+          89,
+          97,
+          101,
+          108
+        ]
+      },
+      {
+        "file": "004_sse.c",
+        "original": "src/wire/sse.c",
+        "stage": 1,
+        "category": "延伸",
+        "code": 149,
+        "includes": [
+          "001_limits.h"
+        ],
+        "external": [
+          "net/net_internal.h"
+        ],
+        "lines": [
+          61,
+          129,
+          177
+        ]
+      },
+      {
+        "file": "005_retry.c",
+        "original": "src/core/retry.c",
+        "stage": 1,
+        "category": "核心",
+        "code": 39,
+        "includes": [
+          "002_agentc.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          37,
+          14
+        ]
+      },
+      {
+        "file": "006_actor.h",
+        "original": "include/actor.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 150,
+        "includes": [
+          "002_agentc.h"
+        ],
+        "external": [],
+        "lines": [
+          26,
+          42,
+          77
+        ]
+      },
+      {
+        "file": "007_message.h",
+        "original": "include/message.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 122,
+        "includes": [
+          "006_actor.h"
+        ],
+        "external": [],
+        "lines": [
+          23,
+          133,
+          137
+        ]
+      },
+      {
+        "file": "008_hook.h",
+        "original": "include/hook.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 40,
+        "includes": [
+          "007_message.h"
+        ],
+        "external": [],
+        "lines": [
+          70,
+          69,
+          46
+        ]
+      },
+      {
+        "file": "009_trust.h",
+        "original": "include/trust.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 142,
+        "includes": [
+          "002_agentc.h",
+          "006_actor.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          56,
+          93,
+          112
+        ]
+      },
+      {
+        "file": "010_decide.h",
+        "original": "include/decide.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 65,
+        "includes": [
+          "002_agentc.h",
+          "007_message.h"
+        ],
+        "external": [],
+        "lines": [
+          30,
+          49,
+          74
+        ]
+      },
+      {
+        "file": "011_agent.h",
+        "original": "include/agent.h",
+        "stage": 2,
+        "category": "延伸",
+        "code": 474,
+        "includes": [
+          "002_agentc.h",
+          "003_wire.h",
+          "006_actor.h",
+          "007_message.h",
+          "008_hook.h",
+          "009_trust.h",
+          "010_decide.h"
+        ],
+        "external": [],
+        "lines": [
+          62,
+          70,
+          115,
+          565,
+          835
+        ]
+      },
+      {
+        "file": "012_messages.c",
+        "original": "src/core/messages.c",
+        "stage": 3,
+        "category": "核心",
+        "code": 137,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          115,
+          121,
+          137
+        ]
+      },
+      {
+        "file": "013_compact.c",
+        "original": "src/core/compact.c",
+        "stage": 3,
+        "category": "核心",
+        "code": 68,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [],
+        "lines": [
+          31,
+          55
+        ]
+      },
+      {
+        "file": "014_session.h",
+        "original": "include/session.h",
+        "stage": 3,
+        "category": "延伸",
+        "code": 50,
+        "includes": [
+          "002_agentc.h",
+          "011_agent.h"
+        ],
+        "external": [],
+        "lines": [
+          22,
+          52
+        ]
+      },
+      {
+        "file": "015_session.c",
+        "original": "src/core/session.c",
+        "stage": 3,
+        "category": "核心",
+        "code": 1181,
+        "includes": [
+          "002_agentc.h",
+          "014_session.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          680,
+          894,
+          1179
+        ]
+      },
+      {
+        "file": "016_provider.h",
+        "original": "src/prov/provider.h",
+        "stage": 3,
+        "category": "延伸",
+        "code": 58,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [
+          "discover.h"
+        ],
+        "lines": [
+          95,
+          99,
+          100
+        ]
+      },
+      {
+        "file": "017_openai.c",
+        "original": "src/prov/openai.c",
+        "stage": 3,
+        "category": "延伸",
+        "code": 463,
+        "includes": [
+          "011_agent.h",
+          "016_provider.h"
+        ],
+        "external": [],
+        "lines": [
+          159,
+          312,
+          434
+        ]
+      },
+      {
+        "file": "018_transport_http.c",
+        "original": "src/core/transport_http.c",
+        "stage": 3,
+        "category": "延伸",
+        "code": 279,
+        "includes": [
+          "011_agent.h",
+          "003_wire.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          256,
+          267,
+          322
+        ]
+      },
+      {
+        "file": "019_events.h",
+        "original": "src/core/events.h",
+        "stage": 4,
+        "category": "延伸",
+        "code": 16,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [],
+        "lines": [
+          21,
+          29
+        ]
+      },
+      {
+        "file": "020_events.c",
+        "original": "src/core/events.c",
+        "stage": 4,
+        "category": "延伸",
+        "code": 158,
+        "includes": [
+          "019_events.h"
+        ],
+        "external": [],
+        "lines": [
+          143,
+          163
+        ]
+      },
+      {
+        "file": "021_policy.h",
+        "original": "src/core/policy.h",
+        "stage": 4,
+        "category": "延伸",
+        "code": 13,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [
+          "config.h"
+        ],
+        "lines": [
+          22,
+          30
+        ]
+      },
+      {
+        "file": "022_policy.c",
+        "original": "src/core/policy.c",
+        "stage": 4,
+        "category": "核心",
+        "code": 142,
+        "includes": [
+          "011_agent.h",
+          "021_policy.h"
+        ],
+        "external": [
+          "ext.h"
+        ],
+        "lines": [
+          100,
+          128,
+          163
+        ]
+      },
+      {
+        "file": "023_trust.c",
+        "original": "src/core/trust.c",
+        "stage": 4,
+        "category": "延伸",
+        "code": 1435,
+        "includes": [
+          "011_agent.h",
+          "001_limits.h",
+          "019_events.h"
+        ],
+        "external": [
+          "base/glob.h",
+          "config.h",
+          "plat.h"
+        ],
+        "lines": [
+          96,
+          335,
+          434,
+          1509
+        ]
+      },
+      {
+        "file": "024_approval.c",
+        "original": "src/core/approval.c",
+        "stage": 4,
+        "category": "延伸",
+        "code": 545,
+        "includes": [
+          "011_agent.h",
+          "001_limits.h",
+          "019_events.h"
+        ],
+        "external": [
+          "ext.h",
+          "plat.h"
+        ],
+        "lines": [
+          330,
+          476,
+          511
+        ]
+      },
+      {
+        "file": "025_jobs.h",
+        "original": "src/core/tools/jobs.h",
+        "stage": 4,
+        "category": "延伸",
+        "code": 36,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [],
+        "lines": [
+          30,
+          79,
+          91
+        ]
+      },
+      {
+        "file": "026_jobs.c",
+        "original": "src/core/tools/jobs.c",
+        "stage": 4,
+        "category": "延伸",
+        "code": 567,
+        "includes": [
+          "025_jobs.h",
+          "001_limits.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          655,
+          508,
+          538,
+          314
+        ]
+      },
+      {
+        "file": "027_actor_int.h",
+        "original": "src/core/actor_int.h",
+        "stage": 5,
+        "category": "延伸",
+        "code": 18,
+        "includes": [
+          "006_actor.h",
+          "007_message.h"
+        ],
+        "external": [],
+        "lines": [
+          20,
+          22,
+          28
+        ]
+      },
+      {
+        "file": "028_agent_int.h",
+        "original": "src/core/agent_int.h",
+        "stage": 5,
+        "category": "延伸",
+        "code": 18,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [],
+        "lines": [
+          25,
+          30,
+          31
+        ]
+      },
+      {
+        "file": "029_signal.c",
+        "original": "src/core/signal.c",
+        "stage": 5,
+        "category": "延伸",
+        "code": 515,
+        "includes": [
+          "007_message.h",
+          "008_hook.h",
+          "001_limits.h",
+          "027_actor_int.h",
+          "003_wire.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          339,
+          401,
+          420
+        ]
+      },
+      {
+        "file": "030_queue.c",
+        "original": "src/core/queue.c",
+        "stage": 5,
+        "category": "延伸",
+        "code": 346,
+        "includes": [
+          "007_message.h",
+          "001_limits.h",
+          "027_actor_int.h",
+          "019_events.h"
+        ],
+        "external": [],
+        "lines": [
+          84,
+          293,
+          327
+        ]
+      },
+      {
+        "file": "031_actor.c",
+        "original": "src/core/actor.c",
+        "stage": 5,
+        "category": "延伸",
+        "code": 493,
+        "includes": [
+          "027_actor_int.h",
+          "028_agent_int.h",
+          "008_hook.h",
+          "001_limits.h",
+          "019_events.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          269,
+          307,
+          375,
+          449
+        ]
+      },
+      {
+        "file": "032_runtime.c",
+        "original": "src/core/runtime.c",
+        "stage": 5,
+        "category": "延伸",
+        "code": 131,
+        "includes": [
+          "011_agent.h",
+          "001_limits.h",
+          "027_actor_int.h"
+        ],
+        "external": [
+          "plat.h"
+        ],
+        "lines": [
+          28,
+          97,
+          107
+        ]
+      },
+      {
+        "file": "033_hook.c",
+        "original": "src/core/hook.c",
+        "stage": 6,
+        "category": "延伸",
+        "code": 444,
+        "includes": [
+          "008_hook.h",
+          "028_agent_int.h",
+          "001_limits.h",
+          "019_events.h",
+          "003_wire.h"
+        ],
+        "external": [
+          "ext.h",
+          "plat.h"
+        ],
+        "lines": [
+          69,
+          91,
+          502
+        ]
+      },
+      {
+        "file": "034_decide.c",
+        "original": "src/core/decide.c",
+        "stage": 6,
+        "category": "延伸",
+        "code": 700,
+        "includes": [
+          "011_agent.h",
+          "001_limits.h",
+          "019_events.h"
+        ],
+        "external": [
+          "config.h",
+          "ext.h"
+        ],
+        "lines": [
+          35,
+          228,
+          636
+        ]
+      },
+      {
+        "file": "035_agent_spawn.c",
+        "original": "src/core/agent_spawn.c",
+        "stage": 6,
+        "category": "延伸",
+        "code": 209,
+        "includes": [
+          "011_agent.h",
+          "028_agent_int.h",
+          "001_limits.h"
+        ],
+        "external": [
+          "config.h",
+          "core/tools/args.h",
+          "plat.h"
+        ],
+        "lines": [
+          31
+        ]
+      },
+      {
+        "file": "036_agent.c",
+        "original": "src/core/agent.c",
+        "stage": 7,
+        "category": "核心",
+        "code": 3308,
+        "includes": [
+          "011_agent.h",
+          "028_agent_int.h",
+          "001_limits.h",
+          "027_actor_int.h",
+          "019_events.h",
+          "025_jobs.h",
+          "016_provider.h"
+        ],
+        "external": [
+          "config.h",
+          "ext.h",
+          "oauth.h",
+          "plat.h",
+          "status.h"
+        ],
+        "lines": [
+          3296,
+          3314,
+          3417,
+          3511,
+          3862,
+          3913,
+          3944,
+          3998
+        ]
+      },
+      {
+        "file": "037_agentc_sdk.h",
+        "original": "include/agentc_sdk.h",
+        "stage": 7,
+        "category": "延伸",
+        "code": 88,
+        "includes": [
+          "002_agentc.h",
+          "011_agent.h",
+          "014_session.h"
+        ],
+        "external": [
+          "config.h"
+        ],
+        "lines": [
+          172,
+          173,
+          184
+        ]
+      },
+      {
+        "file": "038_sdk.c",
+        "original": "src/sdk/sdk.c",
+        "stage": 7,
+        "category": "延伸",
+        "code": 430,
+        "includes": [
+          "037_agentc_sdk.h",
+          "021_policy.h",
+          "019_events.h",
+          "010_decide.h",
+          "016_provider.h",
+          "003_wire.h"
+        ],
+        "external": [
+          "app/mode.h",
+          "app/project.h",
+          "app/setup.h",
+          "core/prompt.h",
+          "core/prompts.h",
+          "ext.h",
+          "mcp.h",
+          "net.h",
+          "plat.h",
+          "settings.h",
+          "status.h"
+        ],
+        "lines": [
+          436,
+          453,
+          459,
+          476
+        ]
+      },
+      {
+        "file": "039_compact_test.c",
+        "original": "tests/compact_test.c",
+        "stage": 8,
+        "category": "测试",
+        "code": 701,
+        "includes": [
+          "011_agent.h",
+          "014_session.h"
+        ],
+        "external": [
+          "ext.h"
+        ],
+        "lines": [
+          258,
+          317
+        ]
+      },
+      {
+        "file": "040_trust_test.c",
+        "original": "tests/trust_test.c",
+        "stage": 8,
+        "category": "测试",
+        "code": 1043,
+        "includes": [
+          "011_agent.h"
+        ],
+        "external": [
+          "config.h",
+          "plat.h",
+          "ext.h",
+          "app/project.h"
+        ],
+        "lines": [
+          180,
+          387,
+          602
+        ]
+      },
+      {
+        "file": "041_budget_test.c",
+        "original": "tests/budget_test.c",
+        "stage": 8,
+        "category": "测试",
+        "code": 258,
+        "includes": [
+          "011_agent.h",
+          "028_agent_int.h",
+          "019_events.h",
+          "008_hook.h",
+          "014_session.h"
+        ],
+        "external": [
+          "config.h",
+          "plat.h"
+        ],
+        "lines": [
+          182,
+          223,
+          249
+        ]
+      },
+      {
+        "file": "042_agent_loop_test.c",
+        "original": "tests/agent_loop_test.c",
+        "stage": 8,
+        "category": "测试",
+        "code": 3776,
+        "includes": [
+          "011_agent.h",
+          "016_provider.h"
+        ],
+        "external": [
+          "app/mode.h",
+          "app/setup.h",
+          "discover.h",
+          "ext.h",
+          "ext/registry_int.h",
+          "net/net_internal.h",
+          "plat.h"
+        ],
+        "lines": [
+          451,
+          500
+        ]
+      },
+      {
+        "file": "043_sdk_test.c",
+        "original": "tests/sdk_test.c",
+        "stage": 8,
+        "category": "测试",
+        "code": 282,
+        "includes": [
+          "037_agentc_sdk.h"
+        ],
+        "external": [],
+        "lines": [
+          186,
+          282
+        ]
+      }
+    ]
+  }
+}

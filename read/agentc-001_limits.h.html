@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>001_limits.h · 先规定输入边界 · Agent Harness 源码阅读指南</title>
+<link rel="stylesheet" href="../reader.css"><script defer src="../reader.js"></script></head>
+<body id="top"><header><div class="wrap"><a class="brand" href="../index.html"><b>Agent Harness</b> / 源码阅读指南</a><span class="stamp">HAX · C11　 /　 AGENTC · C23</span></div>
+<nav class="wrap nav" aria-label="站点栏目"><a href="../index.html">总览</a><a href="../hax.html">Hax 源码</a><a href="../agentc.html" aria-current="page">AgentC 源码</a><a href="../compare.html">两条调用链</a><a href="../index.html#sources">版本与来源</a></nav></header>
+<main class="lesson"><div class="links"><a href="../agentc.html">AgentC 目录</a> / <a href="../agentc.html#g1">资源和字节流</a> / 001</div>
+  <div class="layout"><aside><h2>阶段 01　资源和字节流</h2><div class="group"><a href="agentc-001_limits.h.html" aria-current="page">001_limits.h</a><a href="agentc-002_agentc.h.html">002_agentc.h</a><a href="agentc-003_wire.h.html">003_wire.h</a><a href="agentc-004_sse.c.html">004_sse.c</a><a href="agentc-005_retry.c.html">005_retry.c</a></div><details><summary>其他阅读阶段</summary><a href="../agentc.html#g2">02　运行时的公共类型</a><a href="../agentc.html#g3">03　对话与模型协议</a><a href="../agentc.html#g4">04　工具准入与调度</a><a href="../agentc.html#g5">05　事件与协作调度</a><a href="../agentc.html#g6">06　扩展与决策</a><a href="../agentc.html#g7">07　主循环与 SDK</a><a href="../agentc.html#g8">08　用断言检查边界</a></details><a href="../agentc.html#g1">← 返回分层目录</a><a href="../compare.html#flow-agentc">对照另一条调用链</a></aside><article data-project="agentc" data-page="agentc-001_limits.h.html"><p class="eyebrow">延伸 · 001 / 043　　93 行有效代码</p>
+  <h1>先规定输入边界</h1><p><code>001_limits.h</code></p>
+  <div class="prompt"><b>模型返回的数据怎样从网络字节变成事件？</b><p>比较单个事件、整个响应和递归深度的成本。桌面程序的上限需要按设备剩余内存重新估算。</p></div>
+  <p class="dep"><b>先读　</b>没有直接包含选内头文件。</p><details><summary>后续有 13 份文件直接包含它</summary><div class="dep"><a href="agentc-003_wire.h.html"><code>003_wire.h</code></a> <a href="agentc-004_sse.c.html"><code>004_sse.c</code></a> <a href="agentc-023_trust.c.html"><code>023_trust.c</code></a> <a href="agentc-024_approval.c.html"><code>024_approval.c</code></a> <a href="agentc-026_jobs.c.html"><code>026_jobs.c</code></a> <a href="agentc-029_signal.c.html"><code>029_signal.c</code></a> <a href="agentc-030_queue.c.html"><code>030_queue.c</code></a> <a href="agentc-031_actor.c.html"><code>031_actor.c</code></a> <a href="agentc-032_runtime.c.html"><code>032_runtime.c</code></a> <a href="agentc-033_hook.c.html"><code>033_hook.c</code></a> <a href="agentc-034_decide.c.html"><code>034_decide.c</code></a> <a href="agentc-035_agent_spawn.c.html"><code>035_agent_spawn.c</code></a> <a href="agentc-036_agent.c.html"><code>036_agent.c</code></a></div></details><h2 id="guide">建议停下来的几行</h2><ol class="pins"><li><a href="#L12"><span>L12 ↘</span><code>#define AGENTC_LIMIT_SSE_EVENT_BYTES (1024u * 1024u) /* sse.c SSE_CAP */</code></a></li><li><a href="#L17"><span>L17 ↘</span><code>#define AGENTC_JSON_MAX_DEPTH 200</code></a></li><li><a href="#L20"><span>L20 ↘</span><code>#define AGENTC_LIMIT_HTTP_HEADER_BYTES (64u * 1024u) /* http.c H_MAX_HEAD */</code></a></li></ol>
+   <p class="meta"><a href="https://github.com/abird-ai/agentc/blob/53292014c08bd71a7f95104f79003dc0e7e015a5/src/base/limits.h">src/base/limits.h · 5329201 ↗</a>　<a href="../agentc/001_limits.h" download>下载源码</a></p><nav class="pager"><a href="../agentc.html">← AgentC 目录</a><a href="agentc-002_agentc.h.html">002_agentc.h →</a></nav>
+   <div class="srcbar"><a href="#guide">↑ 导读</a><span>001_limits.h</span><button id="wrap" type="button" aria-pressed="false">自动换行</button><a href="#tail">到末尾 ↓</a></div>
+   <div class="source" tabindex="0" aria-label="原始源码，点击行号可以定位"><div><span class="row" id="L1"><a class="ln" href="#L1">1</a><span class="line"><span class="cm">/* limits.h — hard caps for every accumulator fed by a remote peer or file.</span></span></span>
+<span class="row" id="L2"><a class="ln" href="#L2">2</a><span class="line"><span class="cm"> *</span></span></span>
+<span class="row" id="L3"><a class="ln" href="#L3">3</a><span class="line"><span class="cm"> * One place to read, one place to change: the parsers and tools check these on</span></span></span>
+<span class="row" id="L4"><a class="ln" href="#L4">4</a><span class="line"><span class="cm"> * append and return a typed error instead of growing without bound. Several</span></span></span>
+<span class="row" id="L5"><a class="ln" href="#L5">5</a><span class="line"><span class="cm"> * caps are intentionally tighter than the corresponding peer or format</span></span></span>
+<span class="row" id="L6"><a class="ln" href="#L6">6</a><span class="line"><span class="cm"> * default, as noted at their definitions below.</span></span></span>
+<span class="row" id="L7"><a class="ln" href="#L7">7</a><span class="line"><span class="cm"> */</span></span></span>
+<span class="row" id="L8"><a class="ln" href="#L8">8</a><span class="line"><span class="cp">#ifndef AGENTC_BASE_LIMITS_H</span></span></span>
+<span class="row" id="L9"><a class="ln" href="#L9">9</a><span class="line"><span class="cp">#define AGENTC_BASE_LIMITS_H</span></span></span>
+<span class="row" id="L10"><a class="ln" href="#L10">10</a><span class="line"></span></span>
+<span class="row" id="L11"><a class="ln" href="#L11">11</a><span class="line"><span class="cm">/* --- SSE (wire/sse.c) --------------------------------------------------- */</span></span></span>
+<span class="row" id="L12"><a class="ln" href="#L12">12</a><span class="line"><span class="cp">#define AGENTC_LIMIT_SSE_EVENT_BYTES (1024u * 1024u) </span><span class="cm">/* sse.c SSE_CAP */</span></span></span>
+<span class="row" id="L13"><a class="ln" href="#L13">13</a><span class="line"></span></span>
+<span class="row" id="L14"><a class="ln" href="#L14">14</a><span class="line"><span class="cm">/* --- JSON (base/json.c, wire/jsonw.c) ----------------------------------- */</span></span></span>
+<span class="row" id="L15"><a class="ln" href="#L15">15</a><span class="line"><span class="cm">/* Maximum container nesting the JSONC parser accepts and the streaming writer</span></span></span>
+<span class="row" id="L16"><a class="ln" href="#L16">16</a><span class="line"><span class="cm"> * can hold. One value so a document the parser accepts is always writable. */</span></span></span>
+<span class="row" id="L17"><a class="ln" href="#L17">17</a><span class="line"><span class="cp">#define AGENTC_JSON_MAX_DEPTH 200</span></span></span>
+<span class="row" id="L18"><a class="ln" href="#L18">18</a><span class="line"></span></span>
+<span class="row" id="L19"><a class="ln" href="#L19">19</a><span class="line"><span class="cm">/* --- HTTP (wire/http.c) ------------------------------------------------- */</span></span></span>
+<span class="row" id="L20"><a class="ln" href="#L20">20</a><span class="line"><span class="cp">#define AGENTC_LIMIT_HTTP_HEADER_BYTES (64u * 1024u) </span><span class="cm">/* http.c H_MAX_HEAD */</span></span></span>
+<span class="row" id="L21"><a class="ln" href="#L21">21</a><span class="line"><span class="cp">#define AGENTC_LIMIT_HTTP_HEADER_LINES 128           </span><span class="cm">/* http.c H_MAX_HEADERS */</span></span></span>
+<span class="row" id="L22"><a class="ln" href="#L22">22</a><span class="line"><span class="cp">#define AGENTC_LIMIT_HTTP_CHUNK_LINE_BYTES 8192      </span><span class="cm">/* http.c H_MAX_CHUNK_LINE */</span></span></span>
+<span class="row" id="L23"><a class="ln" href="#L23">23</a><span class="line"></span></span>
+<span class="row" id="L24"><a class="ln" href="#L24">24</a><span class="line"><span class="cm">/* --- MCP (ext/mcp.c) ---------------------------------------------------- */</span></span></span>
+<span class="row" id="L25"><a class="ln" href="#L25">25</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_LINE_BYTES (1u &lt;&lt; 20) </span><span class="cm">/* mcp.c stdio line cap */</span></span></span>
+<span class="row" id="L26"><a class="ln" href="#L26">26</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_BODY_BYTES (8u &lt;&lt; 20) </span><span class="cm">/* mcp.c HTTP response body cap */</span></span></span>
+<span class="row" id="L27"><a class="ln" href="#L27">27</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_SCHEMA_BYTES 2048     </span><span class="cm">/* mcp.c inputSchema copy cap */</span></span></span>
+<span class="row" id="L28"><a class="ln" href="#L28">28</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PAGES 100             </span><span class="cm">/* mcp.c MCP_MAX_PAGES */</span></span></span>
+<span class="row" id="L29"><a class="ln" href="#L29">29</a><span class="line"><span class="cm">/* MCP prompts: the live prompt table (per server and total), the</span></span></span>
+<span class="row" id="L30"><a class="ln" href="#L30">30</a><span class="line"><span class="cm"> * remote-name/description/argument shapes, the text returned by prompts/get</span></span></span>
+<span class="row" id="L31"><a class="ln" href="#L31">31</a><span class="line"><span class="cm"> * and the frozen pile of retired-but-listed entries (never freed or reused; a</span></span></span>
+<span class="row" id="L32"><a class="ln" href="#L32">32</a><span class="line"><span class="cm"> * full pile fails the server's prompt sync instead of recycling). */</span></span></span>
+<span class="row" id="L33"><a class="ln" href="#L33">33</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PROMPTS_PER_SERVER 128</span></span></span>
+<span class="row" id="L34"><a class="ln" href="#L34">34</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PROMPTS_TOTAL 512</span></span></span>
+<span class="row" id="L35"><a class="ln" href="#L35">35</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PROMPT_NAME 256</span></span></span>
+<span class="row" id="L36"><a class="ln" href="#L36">36</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PROMPT_DESC 2048</span></span></span>
+<span class="row" id="L37"><a class="ln" href="#L37">37</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PROMPT_ARGS 16</span></span></span>
+<span class="row" id="L38"><a class="ln" href="#L38">38</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_ARG_NAME 64</span></span></span>
+<span class="row" id="L39"><a class="ln" href="#L39">39</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PROMPT_TEXT_BYTES (64u * 1024u)</span></span></span>
+<span class="row" id="L40"><a class="ln" href="#L40">40</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_PROMPTS_FROZEN_CAP 128</span></span></span>
+<span class="row" id="L41"><a class="ln" href="#L41">41</a><span class="line"><span class="cm">/* MCP resources: the live resource/template tables (per server and</span></span></span>
+<span class="row" id="L42"><a class="ln" href="#L42">42</a><span class="line"><span class="cm"> * total), the remote field shapes, the JSON text one list tool page may</span></span></span>
+<span class="row" id="L43"><a class="ln" href="#L43">43</a><span class="line"><span class="cm"> * return and the text one resources/read may return. Over-long name/desc/</span></span></span>
+<span class="row" id="L44"><a class="ln" href="#L44">44</a><span class="line"><span class="cm"> * title/mime fields are truncated; an over-long uri/uriTemplate is skipped</span></span></span>
+<span class="row" id="L45"><a class="ln" href="#L45">45</a><span class="line"><span class="cm"> * (a clipped address would read the wrong resource). */</span></span></span>
+<span class="row" id="L46"><a class="ln" href="#L46">46</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCES_PER_SERVER 256</span></span></span>
+<span class="row" id="L47"><a class="ln" href="#L47">47</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCES_TOTAL 1024</span></span></span>
+<span class="row" id="L48"><a class="ln" href="#L48">48</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCE_URI 2048</span></span></span>
+<span class="row" id="L49"><a class="ln" href="#L49">49</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCE_NAME 256</span></span></span>
+<span class="row" id="L50"><a class="ln" href="#L50">50</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCE_DESC 2048</span></span></span>
+<span class="row" id="L51"><a class="ln" href="#L51">51</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCE_MIME 128</span></span></span>
+<span class="row" id="L52"><a class="ln" href="#L52">52</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCES_JSON_BYTES (64u * 1024u)</span></span></span>
+<span class="row" id="L53"><a class="ln" href="#L53">53</a><span class="line"><span class="cp">#define AGENTC_LIMIT_MCP_RESOURCE_TEXT_BYTES (256u * 1024u)</span></span></span>
+<span class="row" id="L54"><a class="ln" href="#L54">54</a><span class="line"><span class="cm">/* MCP reconnect: a FAILED server rearms after a capped exponential</span></span></span>
+<span class="row" id="L55"><a class="ln" href="#L55">55</a><span class="line"><span class="cm"> * backoff. AGENTC_MCP_RETRY_MS overrides the base delay (0 disables reconnect;</span></span></span>
+<span class="row" id="L56"><a class="ln" href="#L56">56</a><span class="line"><span class="cm"> * positive values are clamped to AGENTC_MCP_RETRY_MAX_MS). The base is doubled</span></span></span>
+<span class="row" id="L57"><a class="ln" href="#L57">57</a><span class="line"><span class="cm"> * per consecutive failure up to 2^6, then capped at the max. */</span></span></span>
+<span class="row" id="L58"><a class="ln" href="#L58">58</a><span class="line"><span class="cp">#define AGENTC_MCP_RETRY_BASE_MS 1000</span></span></span>
+<span class="row" id="L59"><a class="ln" href="#L59">59</a><span class="line"><span class="cp">#define AGENTC_MCP_RETRY_MAX_MS 60000</span></span></span>
+<span class="row" id="L60"><a class="ln" href="#L60">60</a><span class="line"></span></span>
+<span class="row" id="L61"><a class="ln" href="#L61">61</a><span class="line"><span class="cm">/* --- tools (core/tools) ------------------------------------------------- */</span></span></span>
+<span class="row" id="L62"><a class="ln" href="#L62">62</a><span class="line"><span class="cp">#define AGENTC_LIMIT_TOOL_BYTES 50000       </span><span class="cm">/* bash.c OUT_MAX_BYTES; read.c READ_MAX_BYTES */</span></span></span>
+<span class="row" id="L63"><a class="ln" href="#L63">63</a><span class="line"><span class="cp">#define AGENTC_LIMIT_TOOL_LINES 2000        </span><span class="cm">/* bash.c OUT_MAX_LINES; read.c READ_MAX_LINES */</span></span></span>
+<span class="row" id="L64"><a class="ln" href="#L64">64</a><span class="line"><span class="cp">#define AGENTC_LIMIT_READ_BYTES (64u &lt;&lt; 20) </span><span class="cm">/* read.c READ_MAX_FILE */</span></span></span>
+<span class="row" id="L65"><a class="ln" href="#L65">65</a><span class="line"><span class="cp">#define AGENTC_LIMIT_EDIT_BYTES (8u &lt;&lt; 20)  </span><span class="cm">/* edit.c EDIT_MAX_BYTES */</span></span></span>
+<span class="row" id="L66"><a class="ln" href="#L66">66</a><span class="line"><span class="cm">/* Initial JSON-arena block for tool arguments and the rg line scratch. Small</span></span></span>
+<span class="row" id="L67"><a class="ln" href="#L67">67</a><span class="line"><span class="cm"> * on purpose: the arena doubles on demand, and a 1 MiB default would mmap per</span></span></span>
+<span class="row" id="L68"><a class="ln" href="#L68">68</a><span class="line"><span class="cm"> * tool call (agentc_alloc_try &gt; MEM_MAXSMALL goes to os_map). */</span></span></span>
+<span class="row" id="L69"><a class="ln" href="#L69">69</a><span class="line"><span class="cp">#define AGENTC_LIMIT_TOOL_ARENA 16384</span></span></span>
+<span class="row" id="L70"><a class="ln" href="#L70">70</a><span class="line"></span></span>
+<span class="row" id="L71"><a class="ln" href="#L71">71</a><span class="line"><span class="cm">/* grep/find budgets. Shared by the built-in scanners and the external rungs</span></span></span>
+<span class="row" id="L72"><a class="ln" href="#L72">72</a><span class="line"><span class="cm"> * (core/tools/engine.c) so the two backends cannot drift: the same default</span></span></span>
+<span class="row" id="L73"><a class="ln" href="#L73">73</a><span class="line"><span class="cm"> * caps, the same hard ceilings and the same per-line truncation. */</span></span></span>
+<span class="row" id="L74"><a class="ln" href="#L74">74</a><span class="line"><span class="cp">#define AGENTC_LIMIT_GREP_LINE 500           </span><span class="cm">/* grep.c GREP_MAX_LINE: per-match line cap */</span></span></span>
+<span class="row" id="L75"><a class="ln" href="#L75">75</a><span class="line"><span class="cp">#define AGENTC_LIMIT_GREP_MATCHES 100        </span><span class="cm">/* grep.c GREP_DEFAULT_LIMIT */</span></span></span>
+<span class="row" id="L76"><a class="ln" href="#L76">76</a><span class="line"><span class="cp">#define AGENTC_LIMIT_GREP_MATCHES_MAX 100000 </span><span class="cm">/* grep.c hard ceiling */</span></span></span>
+<span class="row" id="L77"><a class="ln" href="#L77">77</a><span class="line"><span class="cp">#define AGENTC_LIMIT_GREP_CONTEXT 1000       </span><span class="cm">/* grep.c GREP_MAX_CONTEXT */</span></span></span>
+<span class="row" id="L78"><a class="ln" href="#L78">78</a><span class="line"><span class="cp">#define AGENTC_LIMIT_GREP_FILE (16u &lt;&lt; 20)   </span><span class="cm">/* grep.c GREP_MAX_FILE: per-file scan cap */</span></span></span>
+<span class="row" id="L79"><a class="ln" href="#L79">79</a><span class="line"><span class="cp">#define AGENTC_LIMIT_GREP_PENDING                                                                  \</span></span></span>
+<span class="row" id="L80"><a class="ln" href="#L80">80</a><span class="line"><span class="cp">    (16u &lt;&lt; 20) </span><span class="cm">/* one grep stdout line before it is dropped (rg JSON carries the whole line) */</span></span></span>
+<span class="row" id="L81"><a class="ln" href="#L81">81</a><span class="line"><span class="cp">#define AGENTC_LIMIT_FIND_PATH 4096        </span><span class="cm">/* one find output path before it is dropped */</span></span></span>
+<span class="row" id="L82"><a class="ln" href="#L82">82</a><span class="line"><span class="cp">#define AGENTC_LIMIT_FIND_PATHS 1000       </span><span class="cm">/* find.c FIND_DEFAULT_LIMIT */</span></span></span>
+<span class="row" id="L83"><a class="ln" href="#L83">83</a><span class="line"><span class="cp">#define AGENTC_LIMIT_FIND_PATHS_MAX 100000 </span><span class="cm">/* find.c hard ceiling */</span></span></span>
+<span class="row" id="L84"><a class="ln" href="#L84">84</a><span class="line"><span class="cp">#define AGENTC_LIMIT_FIND_ENTRIES 8000     </span><span class="cm">/* find.c TREE_MAX_ENTRIES (built-in only) */</span></span></span>
+<span class="row" id="L85"><a class="ln" href="#L85">85</a><span class="line"></span></span>
+<span class="row" id="L86"><a class="ln" href="#L86">86</a><span class="line"><span class="cm">/* --- RPC (app/mode_rpc.c) ----------------------------------------------- */</span></span></span>
+<span class="row" id="L87"><a class="ln" href="#L87">87</a><span class="line"><span class="cp">#define AGENTC_LIMIT_RPC_LINE_BYTES (1u &lt;&lt; 20) </span><span class="cm">/* mode_rpc.c RPC_MAX_LINE */</span></span></span>
+<span class="row" id="L88"><a class="ln" href="#L88">88</a><span class="line"></span></span>
+<span class="row" id="L89"><a class="ln" href="#L89">89</a><span class="line"><span class="cm">/* --- resources (core/resources.c, core/prompts.c, app/project.c) -------- */</span></span></span>
+<span class="row" id="L90"><a class="ln" href="#L90">90</a><span class="line"><span class="cm">/* Extra roots contributed by resources_discover; one store per kind, deduped. */</span></span></span>
+<span class="row" id="L91"><a class="ln" href="#L91">91</a><span class="line"><span class="cp">#define AGENTC_RESOURCE_ROOTS_MAX 8</span></span></span>
+<span class="row" id="L92"><a class="ln" href="#L92">92</a><span class="line"><span class="cm">/* Paths consumed from one resources_discover list before the rest are logged</span></span></span>
+<span class="row" id="L93"><a class="ln" href="#L93">93</a><span class="line"><span class="cm"> * and ignored, so a hostile hook cannot burn the startup budget. */</span></span></span>
+<span class="row" id="L94"><a class="ln" href="#L94">94</a><span class="line"><span class="cp">#define AGENTC_RESOURCE_PATHS_MAX 32</span></span></span>
+<span class="row" id="L95"><a class="ln" href="#L95">95</a><span class="line"><span class="cm">/* Policy files contributed by one `policy_rules` list before the rest are ignored. */</span></span></span>
+<span class="row" id="L96"><a class="ln" href="#L96">96</a><span class="line"><span class="cp">#define AGENTC_POLICY_PATHS_MAX 16</span></span></span>
+<span class="row" id="L97"><a class="ln" href="#L97">97</a><span class="line"><span class="cm">/* Invocable prompt records (built-in/file/extension/MCP). Records are never</span></span></span>
+<span class="row" id="L98"><a class="ln" href="#L98">98</a><span class="line"><span class="cm"> * freed once registered; the cap is on total registrations. */</span></span></span>
+<span class="row" id="L99"><a class="ln" href="#L99">99</a><span class="line"><span class="cp">#define AGENTC_PROMPTS_MAX 512</span></span></span>
+<span class="row" id="L100"><a class="ln" href="#L100">100</a><span class="line"><span class="cm">/* File prompt templates and named themes loaded per scan. */</span></span></span>
+<span class="row" id="L101"><a class="ln" href="#L101">101</a><span class="line"><span class="cp">#define AGENTC_TEMPLATES_MAX 64</span></span></span>
+<span class="row" id="L102"><a class="ln" href="#L102">102</a><span class="line"><span class="cp">#define AGENTC_THEMES_MAX 64</span></span></span>
+<span class="row" id="L103"><a class="ln" href="#L103">103</a><span class="line"><span class="cm">/* Prompt/template names: [a-z0-9._:-]{1,64}; theme stems: [A-Za-z0-9._-]{1,64}. */</span></span></span>
+<span class="row" id="L104"><a class="ln" href="#L104">104</a><span class="line"><span class="cp">#define AGENTC_PROMPT_NAME_MAX 64</span></span></span>
+<span class="row" id="L105"><a class="ln" href="#L105">105</a><span class="line"><span class="cp">#define AGENTC_THEME_NAME_MAX 64</span></span></span>
+<span class="row" id="L106"><a class="ln" href="#L106">106</a><span class="line"><span class="cm">/* `/skill:&lt;name&gt;` submits at most this many bytes of stripped SKILL.md body. */</span></span></span>
+<span class="row" id="L107"><a class="ln" href="#L107">107</a><span class="line"><span class="cp">#define AGENTC_SKILL_SUBMIT_MAX (256u * 1024u)</span></span></span>
+<span class="row" id="L108"><a class="ln" href="#L108">108</a><span class="line"></span></span>
+<span class="row" id="L109"><a class="ln" href="#L109">109</a><span class="line"><span class="cm">/* --- actors/processes (core/actor.c, core/process.c; P6-A) --------------- */</span></span></span>
+<span class="row" id="L110"><a class="ln" href="#L110">110</a><span class="line"><span class="cp">#define AGENTC_ACTOR_MAX 64                 </span><span class="cm">/* actors per process */</span></span></span>
+<span class="row" id="L111"><a class="ln" href="#L111">111</a><span class="line"><span class="cp">#define AGENTC_PROC_TAIL_BYTES 65536        </span><span class="cm">/* process tail ring */</span></span></span>
+<span class="row" id="L112"><a class="ln" href="#L112">112</a><span class="line"><span class="cp">#define AGENTC_PROC_WRITE_MAX 65536         </span><span class="cm">/* one stdin write */</span></span></span>
+<span class="row" id="L113"><a class="ln" href="#L113">113</a><span class="line"><span class="cp">#define AGENTC_PROC_READ_MAX 262144         </span><span class="cm">/* one drain call / pending cap */</span></span></span>
+<span class="row" id="L114"><a class="ln" href="#L114">114</a><span class="line"><span class="cp">#define AGENTC_PROC_IDLE_DEF_MS 30000       </span><span class="cm">/* process stall */</span></span></span>
+<span class="row" id="L115"><a class="ln" href="#L115">115</a><span class="line"><span class="cp">#define AGENTC_AGENT_IDLE_DEF_MS 120000     </span><span class="cm">/* agent stall */</span></span></span>
+<span class="row" id="L116"><a class="ln" href="#L116">116</a><span class="line"><span class="cp">#define AGENTC_CANCEL_GRACE_DEF_MS 3000     </span><span class="cm">/* graceful→force */</span></span></span>
+<span class="row" id="L117"><a class="ln" href="#L117">117</a><span class="line"><span class="cp">#define AGENTC_PROC_DEADLINE_DEF_MS 1800000 </span><span class="cm">/* 30 min hard cap */</span></span></span>
+<span class="row" id="L118"><a class="ln" href="#L118">118</a><span class="line"><span class="cp">#define AGENTC_PROC_FREEZE_IN_MAX 65536     </span><span class="cm">/* stdin buffered while frozen */</span></span></span>
+<span class="row" id="L119"><a class="ln" href="#L119">119</a><span class="line"><span class="cp">#define AGENTC_ACTOR_LABEL_MAX 128          </span><span class="cm">/* label + cmd display cap */</span></span></span>
+<span class="row" id="L120"><a class="ln" href="#L120">120</a><span class="line"></span></span>
+<span class="row" id="L121"><a class="ln" href="#L121">121</a><span class="line"><span class="cm">/* --- messages/queue/hooks (core/signal.c, core/queue.c, core/hook.c; P6-B) - */</span></span></span>
+<span class="row" id="L122"><a class="ln" href="#L122">122</a><span class="line"><span class="cp">#define AGENTC_MSG_MAILBOX_MAX 64    </span><span class="cm">/* SIG §8 */</span></span></span>
+<span class="row" id="L123"><a class="ln" href="#L123">123</a><span class="line"><span class="cp">#define AGENTC_MSG_DRAIN_MAX 64      </span><span class="cm">/* SIG §8 */</span></span></span>
+<span class="row" id="L124"><a class="ln" href="#L124">124</a><span class="line"><span class="cp">#define AGENTC_QUEUE_MAX 32          </span><span class="cm">/* SIG §8/SURF §13 */</span></span></span>
+<span class="row" id="L125"><a class="ln" href="#L125">125</a><span class="line"><span class="cp">#define AGENTC_MSG_MAX_TEXT 65536    </span><span class="cm">/* SURF §13 = AGENTC_PROC_WRITE_MAX */</span></span></span>
+<span class="row" id="L126"><a class="ln" href="#L126">126</a><span class="line"><span class="cp">#define AGENTC_HOOK_MAX_DEPTH 8      </span><span class="cm">/* HOK §7 */</span></span></span>
+<span class="row" id="L127"><a class="ln" href="#L127">127</a><span class="line"><span class="cp">#define AGENTC_HOOK_MAX_HANDLERS 128 </span><span class="cm">/* reuse AGENTC_EXT_MAX_HOOKS */</span></span></span>
+<span class="row" id="L128"><a class="ln" href="#L128">128</a><span class="line"><span class="cp">#define AGENTC_HOOK_MAX_DEFERS 256   </span><span class="cm">/* reuse the ext defer bound */</span></span></span>
+<span class="row" id="L129"><a class="ln" href="#L129">129</a><span class="line"></span></span>
+<span class="row" id="L130"><a class="ln" href="#L130">130</a><span class="line"><span class="cm">/* --- trust/policy/approvals (core/trust.c, core/approval.c; P6-C) ---------- */</span></span></span>
+<span class="row" id="L131"><a class="ln" href="#L131">131</a><span class="line"><span class="cp">#define AGENTC_TRUST_MAX_ROOTS 16</span></span></span>
+<span class="row" id="L132"><a class="ln" href="#L132">132</a><span class="line"><span class="cp">#define AGENTC_TRUST_MAX_HOSTS 32</span></span></span>
+<span class="row" id="L133"><a class="ln" href="#L133">133</a><span class="line"><span class="cp">#define AGENTC_POLICY_MAX_RULES 256</span></span></span>
+<span class="row" id="L134"><a class="ln" href="#L134">134</a><span class="line"><span class="cp">#define AGENTC_TRUST_MAX_POLICY_BYTES 262144</span></span></span>
+<span class="row" id="L135"><a class="ln" href="#L135">135</a><span class="line"><span class="cp">#define AGENTC_APPROVAL_MAX_BYTES 65536</span></span></span>
+<span class="row" id="L136"><a class="ln" href="#L136">136</a><span class="line"><span class="cp">#define AGENTC_APPROVAL_MAX_PENDING 16</span></span></span>
+<span class="row" id="L137"><a class="ln" href="#L137">137</a><span class="line"><span class="cp">#define AGENTC_APPROVAL_CACHE_MAX 128      </span><span class="cm">/* once|step|session memo entries */</span></span></span>
+<span class="row" id="L138"><a class="ln" href="#L138">138</a><span class="line"><span class="cp">#define AGENTC_TRUST_ROOT_CEILING_DEPTH 40 </span><span class="cm">/* symlink resolution budget */</span></span></span>
+<span class="row" id="L139"><a class="ln" href="#L139">139</a><span class="line"></span></span>
+<span class="row" id="L140"><a class="ln" href="#L140">140</a><span class="line"><span class="cm">/* --- sub-agents/deciders (core/agent.c, core/agent_spawn.c, core/decide.c; P6-D) */</span></span></span>
+<span class="row" id="L141"><a class="ln" href="#L141">141</a><span class="line"><span class="cp">#define AGENTC_AGENT_MAX_DEPTH 3       </span><span class="cm">/* trust.subagent.max_depth default */</span></span></span>
+<span class="row" id="L142"><a class="ln" href="#L142">142</a><span class="line"><span class="cp">#define AGENTC_AGENT_CTX_KEEP 8        </span><span class="cm">/* INHERIT_CONTEXT trailing messages */</span></span></span>
+<span class="row" id="L143"><a class="ln" href="#L143">143</a><span class="line"><span class="cp">#define AGENTC_AGENT_TASK_MAX 65536    </span><span class="cm">/* one child task/result cap */</span></span></span>
+<span class="row" id="L144"><a class="ln" href="#L144">144</a><span class="line"><span class="cp">#define AGENTC_DECISION_MAX_HOPS 2     </span><span class="cm">/* delegation hop cap (P6-DECIDERS §5) */</span></span></span>
+<span class="row" id="L145"><a class="ln" href="#L145">145</a><span class="line"><span class="cp">#define AGENTC_DECISION_CACHE_MAX 64   </span><span class="cm">/* memoized (tool,args,envelope) verdicts */</span></span></span>
+<span class="row" id="L146"><a class="ln" href="#L146">146</a><span class="line"><span class="cp">#define AGENTC_DECIDER_MAX 16          </span><span class="cm">/* registered deciders */</span></span></span>
+<span class="row" id="L147"><a class="ln" href="#L147">147</a><span class="line"><span class="cp">#define AGENTC_DECIDER_TIMEOUT_MS 5000 </span><span class="cm">/* program decider JSON-stdio budget */</span></span></span>
+<span class="row" id="L148"><a class="ln" href="#L148">148</a><span class="line"><span class="cp">#define AGENTC_DECIDER_MAX_BYTES 65536 </span><span class="cm">/* bounded program-decider response cap */</span></span></span>
+<span class="row" id="L149"><a class="ln" href="#L149">149</a><span class="line"><span class="cp">#define AGENTC_DECISION_PENDING_MAX 16 </span><span class="cm">/* out-of-band decision answers (P6-D) */</span></span></span>
+<span class="row" id="L150"><a class="ln" href="#L150">150</a><span class="line"></span></span>
+<span class="row" id="L151"><a class="ln" href="#L151">151</a><span class="line"><span class="cm">/* --- runtime continuations (core/runtime.c; P6 completion) ----------------- */</span></span></span>
+<span class="row" id="L152"><a class="ln" href="#L152">152</a><span class="line"><span class="cp">#define AGENTC_RUNTIME_MAX_DEFERS 64 </span><span class="cm">/* parked hook/branch continuations */</span></span></span>
+<span class="row" id="L153"><a class="ln" href="#L153">153</a><span class="line"><span class="cm">/* Bounded graceful-shutdown reap: SIGTERM the tree, tick/poll, then force. */</span></span></span>
+<span class="row" id="L154"><a class="ln" href="#L154">154</a><span class="line"><span class="cp">#define AGENTC_RUNTIME_SHUTDOWN_SLICES 50</span></span></span>
+<span class="row" id="L155"><a class="ln" href="#L155">155</a><span class="line"><span class="cp">#define AGENTC_RUNTIME_SHUTDOWN_SLICE_MS 10</span></span></span>
+<span class="row" id="L156"><a class="ln" href="#L156">156</a><span class="line"></span></span>
+<span class="row" id="L157"><a class="ln" href="#L157">157</a><span class="line"><span class="cp">#endif </span><span class="cm">/* AGENTC_BASE_LIMITS_H */</span></span></span>
+</div></div>
+   <div id="tail" class="next">读完这一份　下一份看「基础类型与内存」</div><nav class="pager"><a href="../agentc.html">← AgentC 目录</a><a href="agentc-002_agentc.h.html">002_agentc.h →</a></nav></article></div></main>
+<footer><div class="wrap" style="padding:0"><span>OsakaKasugaAyumu　/　<a href="https://github.com/OsakaKasugaAyumu/Harness">GitHub 仓库</a>　·　<a href="../hax/LICENSE">Hax MIT</a>　·　<a href="../agentc/LICENSE">AgentC MIT</a></span><a href="#top">回到页首 ↑</a></div></footer></body></html>
