@@ -1,0 +1,38 @@
+{
+  "configurations": [
+    {
+      "name": "Firmware",
+      "includePath": [
+        "${workspaceFolder}/main",
+        "${env:IDF_PATH}/components/json/cJSON",
+        "${env:IDF_PATH}/components/**"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/main"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      },
+      "cStandard": "gnu11"
+    },
+    {
+      "name": "Host",
+      "includePath": [
+        "${workspaceFolder}/test/host/shim",
+        "${workspaceFolder}/main/memory",
+        "${workspaceFolder}/main",
+        "${env:IDF_PATH}/components/json/cJSON"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/test/host/shim",
+          "${workspaceFolder}/main/memory",
+          "${workspaceFolder}/main"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      },
+      "cStandard": "gnu11"
+    }
+  ],
+  "version": 4
+}

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MimiClaw 深读 · Agent Harness 源码阅读指南</title>
+<link rel="stylesheet" href="reader.css"><script defer src="reader.js"></script></head>
+<body id="top"><header><div class="wrap"><a class="brand" href="index.html"><b>Agent Harness</b> / 源码阅读指南</a><span class="stamp">HAX · C11　 /　 AGENTC · C23　 /　 MIMICLAW · ESP32</span></div>
+<nav class="wrap nav" aria-label="站点栏目"><a href="index.html">总览</a><a href="core.html">核心精读</a><a href="hax.html">Hax 源码</a><a href="agentc.html">AgentC 源码</a><a href="mimiclaw.html" aria-current="page">MimiClaw 源码</a><a href="compare.html">运行与验证</a><a href="index.html#sources">版本与来源</a></nav></header>
+<main><div class="hero"><p class="eyebrow">MIMICLAW　/　ESP32-S3 · FREERTOS</p><h1>一条消息在设备里走了多远？</h1><p class="lead">从队列收下一条消息，到文件写入、回读、落盘和回复。沿着一个问题检查每个边界，写入已成功，下一次模型请求失败，设备会从哪里继续？</p><div class="links"><a href="mimiclaw.html">六阶段源码目录</a><a href="#limits">资源账本</a><a href="#fault">故障推演</a><a href="#lab">运行三轮实验</a><a href="#score">学习评价</a></div></div><section id="flow"><p class="eyebrow">沿真实调用定位</p><h2>从一条 WebSocket 消息开始</h2><dl><div><dt>01　启动</dt><dd><a href="read/mimiclaw-031_mimi.c.html#L103">mimi.c · L103</a> 挂载文件系统，初始化总线、存储、模型和工具表。<a href="read/mimiclaw-031_mimi.c.html#L148">mimi.c · L148</a> 在工具注册后应用记忆等级，确保暴露的工具与配置一致。最后启动出站任务和 <a href="read/mimiclaw-031_mimi.c.html#L192">mimi.c · L192</a>。</dd></div><div><dt>02　交出消息</dt><dd><a href="read/mimiclaw-028_ws_server.c.html#L281">ws_server.c · L281</a> → <a href="read/mimiclaw-003_message_bus.c.html#L25">message_bus.c · L25</a> → <a href="read/mimiclaw-027_agent_loop.c.html#L389">agent_loop.c · L389</a>。队列复制含指针的结构体。成功后由消费者释放正文，失败时发送者仍拥有它。把消息内容、channel、chat_id 和工具调用 ID 分成四列记录。</dd></div><div><dt>03　构造上下文</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L406">agent_loop.c · L406</a> 先按当前问题选择材料，留 384 字节追加通道路由信息。<a href="read/mimiclaw-027_agent_loop.c.html#L412">agent_loop.c · L412</a> 加载最近消息，<a href="read/mimiclaw-027_agent_loop.c.html#L419">agent_loop.c · L419</a> 只在进入循环前追加一次用户输入。</dd></div><div><dt>04　调用模型</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L459">agent_loop.c · L459</a> 每次重新获取工具列表，避免工具表重建后继续使用失效指针。<a href="read/mimiclaw-025_llm_proxy.c.html#L817">llm_proxy.c · L817</a> 构造请求，<a href="read/mimiclaw-025_llm_proxy.c.html#L926">llm_proxy.c · L926</a> 等待完整 JSON 后解析。对照 <a href="read/mimiclaw-025_llm_proxy.c.html#L965">llm_proxy.c · L965</a> 与 <a href="read/mimiclaw-025_llm_proxy.c.html#L1044">llm_proxy.c · L1044</a> 如何把两种协议归一为 <a href="read/mimiclaw-011_llm_proxy.h.html#L70">llm_proxy.h · L70</a>。</dd></div><div><dt>05　文件落地</dt><dd>模型要求 write_file 写入 /spiffs/result.txt。<a href="read/mimiclaw-027_agent_loop.c.html#L168">agent_loop.c · L168</a> 先拒绝截断参数，<a href="read/mimiclaw-022_tool_registry.c.html#L513">tool_registry.c · L513</a> 检查开关与记忆等级，<a href="read/mimiclaw-022_tool_registry.c.html#L548">tool_registry.c · L548</a> 调用回调。<a href="read/mimiclaw-017_tool_files.c.html#L42">tool_files.c · L42</a> 检查路径，<a href="read/mimiclaw-017_tool_files.c.html#L151">tool_files.c · L151</a> 直接打开目标，随后比较写入长度。</dd></div><div><dt>06　再次请求</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L547">agent_loop.c · L547</a> 保存 assistant 调用，<a href="read/mimiclaw-027_agent_loop.c.html#L185">agent_loop.c · L185</a> 按原 ID 构造结果，<a href="read/mimiclaw-027_agent_loop.c.html#L555">agent_loop.c · L555</a> 把结果放进下一轮消息。第二轮主动调用 <a href="read/mimiclaw-017_tool_files.c.html#L57">tool_files.c · L57</a> 后还要确认路径、内容和截断标记。第三轮模型回答，宿主才能检查退出条件。</dd></div><div><dt>07　出站</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L572">agent_loop.c · L572</a> 分两次保存用户与最终文本。<a href="read/mimiclaw-027_agent_loop.c.html#L590">agent_loop.c · L590</a> 投递出站消息，<a href="read/mimiclaw-031_mimi.c.html#L65">mimi.c · L65</a> 按通道分发。分别记录文件是否写对、历史是否保存、回复是否送达，三者可能给出不同答案。</dd></div></dl></section><section id="limits"><p class="eyebrow">固定快照的默认值　/　非整机实测</p><h2>设备需要为一轮任务留多少空间？</h2><dl><div><dt>队列与栈</dt><dd><a href="read/mimiclaw-001_mimi_config.h.html#L144">mimi_config.h · L144</a> 和 <a href="read/mimiclaw-003_message_bus.c.html#L13">message_bus.c · L13</a> 创建入站、出站各 16 个槽，正文另占堆空间。<a href="read/mimiclaw-027_agent_loop.c.html#L629">agent_loop.c · L629</a> 依次尝试 24、20、16、14、12 KiB 任务栈。创建成功仍要在目标板上测最小剩余栈。</dd></div><div><dt>PSRAM 与内部 RAM</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L374">agent_loop.c · L374</a> 为系统提示和工具输出各申请 16 KiB。<a href="read/mimiclaw-017_tool_files.c.html#L19">tool_files.c · L19</a> 写入时尝试另取 4 KiB 内部 RAM 中转，申请失败退回直接写。还要计算响应缓冲、cJSON 树、会话文本、网络与 TLS 开销，32 KiB 只覆盖两个常驻缓冲。</dd></div><div><dt>提示词空间</dt><dd><a href="read/mimiclaw-001_mimi_config.h.html#L164">mimi_config.h · L164</a> 至 <a href="read/mimiclaw-001_mimi_config.h.html#L169">mimi_config.h · L169</a> 给画像、事件、长期正文、近期笔记分别预留最多 2048、1024、4096、2048 字节。四项合计 9216 字节，还受总空间约束。技能索引见 <a href="read/mimiclaw-023_skill_loader.c.html#L105">skill_loader.c · L105</a>。历史消息通过另一数组传入，20 条历史并没有固定字节大小。</dd></div><div><dt>记忆等级</dt><dd><a href="read/mimiclaw-016_mem_level.c.html#L26">mem_level.c · L26</a> 在 L1 开启画像，L2 增加事件，默认 L3 按问题排序，L4 增加批量写回，L5 改变事实写入方式。对照 <a href="read/mimiclaw-013_profile_store.c.html#L734">profile_store.c · L734</a>、<a href="read/mimiclaw-015_event_log.c.html#L215">event_log.c · L215</a>、<a href="read/mimiclaw-024_context_builder.c.html#L360">context_builder.c · L360</a> 与 <a href="read/mimiclaw-022_tool_registry.c.html#L513">tool_registry.c · L513</a>，切换等级会同时改变提示和工具。</dd></div><div><dt>本轮与跨轮</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L206">agent_loop.c · L206</a> 保留最新调用与结果，缩短旧工具结果的中段。<a href="read/mimiclaw-006_session_mgr.c.html#L167">session_mgr.c · L167</a> 从会话取近期文本。前者降低重复上传量，后者恢复对话，两者都不能保证设备重启后精确接着上次动作执行。</dd></div><div><dt>等待时间</dt><dd><a href="read/mimiclaw-001_mimi_config.h.html#L88">mimi_config.h · L88</a> 限制 24 个工具批次，<a href="read/mimiclaw-001_mimi_config.h.html#L113">mimi_config.h · L113</a> 每次响应最多存 4 个调用。网络失败最多额外尝试 2 次，空答最多重试 3 次。<a href="read/mimiclaw-027_agent_loop.c.html#L435">agent_loop.c · L435</a> 在外循环检查 8 分钟上限，同步请求和工具运行期间仍可能超时。</dd></div></dl></section><section id="fault"><p class="eyebrow">故障推演</p><h2>故障发生在写入前，还是写入后？</h2><dl><div><dt>队列已满</dt><dd><a href="read/mimiclaw-003_message_bus.c.html#L25">message_bus.c · L25</a> 最多等约 1 秒。<a href="read/mimiclaw-039_test_delivery.c.html#L89">test_delivery.c · L89</a> 限制队列容量，检查 Telegram 只推进到已处理的位置。<a href="read/mimiclaw-039_test_delivery.c.html#L103">test_delivery.c · L103</a> 检查定时任务在派发失败时保留原到期状态。出站失败走 <a href="read/mimiclaw-027_agent_loop.c.html#L590">agent_loop.c · L590</a>，可能已经保存历史但没有送达。</dd></div><div><dt>请求失败</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L470">agent_loop.c · L470</a> 重新发送当前模型请求，保留先前工具结果。它不会自动回到本轮开头。若模型重新要求相同操作，或设备在写入后重启，仍需要应用层记录操作标识并核对外部状态。</dd></div><div><dt>回复过短</dt><dd><a href="read/mimiclaw-027_agent_loop.c.html#L497">agent_loop.c · L497</a> 检查是否运行过工具、是否发生文件写入和回复长度。未写且回复短于阈值时最多提示继续 3 次。<a href="read/mimiclaw-022_tool_registry.c.html#L550">tool_registry.c · L550</a> 统计成功写入与编辑，写错文件也可能让计数增加。</dd></div><div><dt>读回不符</dt><dd><a href="read/mimiclaw-017_tool_files.c.html#L109">tool_files.c · L109</a> 读到部分内容时提示继续分页。<a href="read/mimiclaw-021_tool_plan.c.html#L47">tool_plan.c · L47</a> 可检查包含文本、最少字节或 JSON 等条件，<a href="read/mimiclaw-021_tool_plan.c.html#L143">tool_plan.c · L143</a> 在启用检查时可停止后续步骤。前面的动作已发生。若任务要求恰好两个字节 OK，独立核对文件长度和内容。</dd></div><div><dt>设备掉电</dt><dd><a href="read/mimiclaw-017_tool_files.c.html#L151">tool_files.c · L151</a> 原地覆盖文件，写到一半掉电可能留下不完整内容。可对照 <a href="read/hax-037_fs.c.html#L281">fs.c · L281</a> 和 <a href="read/agentc-046_write.c.html#L81">write.c · L81</a> 的替换路径。移植前先检查目标文件系统的替换与同步语义。</dd></div></dl></section><section id="transfer"><p class="eyebrow">迁移练习</p><h2>把三套设计用在同一个 C 项目里</h2><dl><div><dt>借 Hax 的状态机</dt><dd>把 <a href="read/hax-011_turn.c.html#L182">turn.c · L182</a> 的事件归并思路用在 <a href="read/mimiclaw-025_llm_proxy.c.html#L926">llm_proxy.c · L926</a> 后面。先写无网络依赖的输入输出测试，给定两次同名调用，断言每个 ID 只能对应自己的结果。</dd></div><div><dt>借 AgentC 的调度</dt><dd>对照 <a href="read/agentc-032_runtime.c.html#L97">runtime.c · L97</a> 与 <a href="read/agentc-038_sdk.c.html#L459">sdk.c · L459</a>，将等待模型、执行工具、等待确认、完成拆成宿主可见的状态。耗时 I/O 需另行异步化。音频和 UI 任务只投递消息和消费状态，避免在实时回调内等待模型。</dd></div><div><dt>保留设备边界</dt><dd>沿 <a href="read/mimiclaw-019_gpio_policy.c.html#L50">gpio_policy.c · L50</a> 与 <a href="read/mimiclaw-020_tool_gpio.c.html#L21">tool_gpio.c · L21</a> 识别引脚策略和实际驱动。若要移到杰里，先替换队列、时钟、网络、文件、内存与 GPIO 接口，再在具体板型测高水位、断网恢复与音频卡顿。此处没有杰里移植或上板结论。</dd></div></dl></section><section id="score"><p class="eyebrow">本指南的主观学习评价　/　非厂商标准或性能跑分</p><h2>作为嵌入式 Harness 学习样本，84 / 100</h2><dl><div><dt>主循环　23 / 25</dt><dd>请求、执行、回填、结束完整。单任务里的网络与工具串行等待，缺少方便宿主调度的单步边界。</dd></div><div><dt>上下文　18 / 20</dt><dd>分级记忆、检索和空间预算都可追踪。旧结果截短可能丢失关键信息。</dd></div><div><dt>工具控制　15 / 20</dt><dd>有配置开关、路径检查、引脚策略和可选结果检查。选定路径没有通用人工审批或强制读回。</dd></div><div><dt>故障恢复　12 / 15</dt><dd>有重试、队列失败处理和会话持久化，未保存完整的执行中状态。</dd></div><div><dt>设备工程　9 / 10</dt><dd>能看到内部 RAM、PSRAM、任务栈与队列约束，仍需要实测峰值。</dd></div><div><dt>验证证据　7 / 10</dt><dd>有主机模块测试与本页的模拟实验。真机、真实模型和断电恢复尚未验证。</dd></div></dl></section><section id="lab"><p class="eyebrow">主机实测　/　不需要模型密钥</p><h2>让第二次模型请求失败一次</h2><dl><div><dt>验证范围</dt><dd>直接包含 <a href="read/mimiclaw-027_agent_loop.c.html#L369">agent_loop.c · L369</a>，链接原版 <a href="read/mimiclaw-017_tool_files.c.html#L127">tool_files.c · L127</a> 和 <a href="read/mimiclaw-006_session_mgr.c.html#L46">session_mgr.c · L46</a>。用替身实现队列、时间、模型、系统提示和简化的工具分发。将 SPIFFS 路径指向新临时目录。没有验证真实调度、HTTP 适配器、注册表策略或 Flash 行为。</dd></div><div><dt>正常路径</dt><dd>3 次请求。A 写入 OK，B 读回 OK，最后回复 done。检查下一轮的 ID 和结果，独立打开文件确认恰好两个字节，再重载会话确认只保存用户与最终文本。</dd></div><div><dt>重试路径</dt><dd>第 2 次模型调用返回 ESP_FAIL，重试后共 4 次请求。两次实验的写入、读取和最终回复次数均为 1。这个断言只覆盖同一任务内的请求重试。</dd></div><div><dt>如何复现</dt><dd>在 Harness 仓库根目录使用 Bash、GCC 和 ESP-IDF 的 cJSON，将 IDF_PATH 指向 SDK 路径。下方脚本在临时目录构建，打印结果和文件路径。已用 Cygwin GCC 与 ESP-IDF v5.4 的 cJSON 验证。</dd></div></dl></section><details><summary>展开完整 Bash 脚本与 C 测试代码</summary><pre>set -eu
+m=&quot;$PWD/mimiclaw&quot;
+json=&quot;${IDF_PATH:?Set IDF_PATH}/components/json/cJSON&quot;
+work=$(mktemp -d)
+cd &quot;$work&quot;
+mkdir -p mocks/freertos
+touch mocks/sdkconfig.h mocks/esp_http_server.h mocks/freertos/FreeRTOS.h \
+  mocks/freertos/task.h mocks/freertos/queue.h mocks/esp_heap_caps.h mocks/esp_timer.h
+cat &gt; mocks/host.h &lt;&lt;&#x27;HEADER&#x27;
+#include &quot;mimi_config.h&quot;
+#undef MIMI_SPIFFS_BASE
+#define MIMI_SPIFFS_BASE     &quot;fs&quot;
+#define ESP_ERR_INVALID_SIZE 0x104
+typedef int BaseType_t;
+typedef void *httpd_handle_t;
+#define pdPASS                       1
+#define xTaskCreatePinnedToCore(...) 1
+#define vTaskDelay(...)
+#define vTaskDelete(...)
+#define esp_timer_get_time()      0
+#define heap_caps_malloc(a, b)    malloc(a)
+#define heap_caps_calloc(a, b, c) calloc(a, b)
+HEADER
+cat &gt; scenario.c &lt;&lt;&#x27;SCENARIO&#x27;
+#include &lt;assert.h&gt;
+
+#include &quot;agent/agent_loop.c&quot;
+#include &quot;tools/tool_files.h&quot;
+
+static int rounds, sends, writes, reads, tries;
+static int retry;
+void activity_mark(activity_stage_t stage)
+{
+}
+void llm_proxy_close_connection(void)
+{
+}
+void llm_response_free(llm_response_t *r)
+{
+    free(r-&gt;text);
+    free(r-&gt;calls[0].input);
+}
+esp_err_t context_build_system_prompt_for(char *b, size_t z, const char *q)
+{
+    *b = 0;
+    return ESP_OK;
+}
+const char *tool_registry_get_tools_json(void)
+{
+    return &quot;[]&quot;;
+}
+unsigned tool_registry_output_writes(void)
+{
+    return writes;
+}
+esp_err_t tool_registry_execute(const char *name, const char *in, char *out, size_t n)
+{
+    if (!strcmp(name, &quot;write_file&quot;)) {
+        int rc = tool_write_file_execute(in, out, n);
+        assert(!rc);
+        writes++;
+        return rc;
+    }
+    assert(!strcmp(name, &quot;read_file&quot;));
+    reads++;
+    return tool_read_file_execute(in, out, n);
+}
+#define GET(o, k) cJSON_GetObjectItem((o), (k))
+#define STR(o, k) cJSON_GetStringValue(GET(o, k))
+#define AT(a, i)  cJSON_GetArrayItem((a), (i))
+esp_err_t llm_chat_tools(const char *p, cJSON *m, const char *t, llm_response_t *r)
+{
+    memset(r, 0, sizeof *r);
+    assert(strstr(p, &quot;source_chat_id: case&quot;));
+    assert(cJSON_GetArraySize(m) == 1 + 2 * rounds);
+    for (int i = 0; i &lt; rounds; i++) {
+        cJSON *a = AT(GET(AT(m, i * 2 + 1), &quot;content&quot;), 0);
+        cJSON *b = AT(GET(AT(m, i * 2 + 2), &quot;content&quot;), 0);
+        assert(!strcmp(STR(a, &quot;id&quot;), i ? &quot;B&quot; : &quot;A&quot;));
+        assert(!strcmp(STR(b, &quot;tool_use_id&quot;), STR(a, &quot;id&quot;)));
+        assert(i ? !strcmp(STR(b, &quot;content&quot;), &quot;OK&quot;)
+                 : strstr(STR(b, &quot;content&quot;), &quot;wrote 2 bytes&quot;) != NULL);
+    }
+    tries++;
+    if (retry &amp;&amp; tries == 2)
+        return ESP_FAIL;
+    if (rounds &lt; 2) {
+        r-&gt;tool_use = 1;
+        r-&gt;call_count = 1;
+        strcpy(r-&gt;calls[0].id, rounds ? &quot;B&quot; : &quot;A&quot;);
+        strcpy(r-&gt;calls[0].name, rounds ? &quot;read_file&quot; : &quot;write_file&quot;);
+        r-&gt;calls[0].input = strdup(rounds ? &quot;{\&quot;path\&quot;:\&quot;fs/result.txt\&quot;}&quot;
+                                          : &quot;{\&quot;path\&quot;:\&quot;fs/result.txt\&quot;,\&quot;content\&quot;:\&quot;OK\&quot;}&quot;);
+    } else {
+        assert(rounds == 2);
+        r-&gt;text = strdup(&quot;done&quot;);
+        r-&gt;text_len = 4;
+    }
+    rounds++;
+    return ESP_OK;
+}
+esp_err_t message_bus_push_outbound(const mimi_msg_t *m)
+{
+    assert(!strcmp(m-&gt;chat_id, &quot;case&quot;));
+    if (!strcmp(m-&gt;content, &quot;done&quot;))
+        sends++;
+    free(m-&gt;content);
+    return ESP_OK;
+}
+esp_err_t message_bus_pop_inbound(mimi_msg_t *m, uint32_t timeout)
+{
+    static int sent;
+    if (sent++) {
+        FILE *fp = fopen(&quot;fs/result.txt&quot;, &quot;rb&quot;);
+        assert(fp);
+        char b[3] = {0};
+        assert(fread(b, 1, 3, fp) == 2 &amp;&amp; !memcmp(b, &quot;OK&quot;, 2));
+        fclose(fp);
+        cJSON *h = session_get_history(&quot;case&quot;, 20);
+        assert(cJSON_GetArraySize(h) == 2 &amp;&amp; !strcmp(STR(AT(h, 1), &quot;content&quot;), &quot;done&quot;));
+        assert(!strcmp(STR(AT(h, 0), &quot;content&quot;), &quot;write and read OK&quot;));
+        cJSON_Delete(h);
+        assert(sends == 1 &amp;&amp; writes == 1 &amp;&amp; reads == 1 &amp;&amp; rounds == 3 &amp;&amp; tries == 3 + retry);
+        printf(&quot;PASS attempts=%d A/write=%d B/read=%d final=%d file=%s history=2\n&quot;, tries, writes,
+               reads, sends, b);
+        exit(0);
+    }
+    *m = (mimi_msg_t){
+        .channel = &quot;websocket&quot;, .chat_id = &quot;case&quot;, .content = strdup(&quot;write and read OK&quot;)};
+    return ESP_OK;
+}
+int main(int argc, char **argv)
+{
+    retry = argc &gt; 1;
+    agent_loop_task(NULL);
+    return 1;
+}
+SCENARIO
+gcc -O2 -std=gnu11 -Imocks -I&quot;$m/main&quot; -I&quot;$m/test/host/shim&quot; -I&quot;$json&quot; \
+  -include mocks/host.h scenario.c &quot;$m/main/tools/tool_files.c&quot; \
+  &quot;$m/main/memory/session_mgr.c&quot; &quot;$json/cJSON.c&quot; -o scenario -lm -pthread
+mkdir -p normal/fs/sessions retry/fs/sessions
+(cd normal &amp;&amp; ../scenario)
+(cd retry &amp;&amp; ../scenario retry)
+printf &#x27;Files in %s\n&#x27; &quot;$work&quot;
+</pre></details><div class="links"><a href="mimiclaw.html">按阶段读源码 →</a><a href="compare.html#results">对照三套测试 →</a></div></main>
+<footer><div class="wrap" style="padding:0"><span>OsakaKasugaAyumu　/　<a href="https://github.com/OsakaKasugaAyumu/Harness">GitHub 仓库</a>　·　<a href="hax/LICENSE">Hax MIT</a>　·　<a href="agentc/LICENSE">AgentC MIT</a>　·　<a href="mimiclaw/LICENSE">MimiClaw MIT</a></span><a href="#top">回到页首 ↑</a></div></footer></body></html>

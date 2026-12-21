@@ -1,0 +1,22 @@
+{
+  "configurations": [
+    {
+      "name": "Hax",
+      "includePath": [
+        "${workspaceFolder}/src",
+        "${workspaceFolder}/tests",
+        "${workspaceFolder}/build"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/src",
+          "${workspaceFolder}/tests",
+          "${workspaceFolder}/build"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      },
+      "cStandard": "c11"
+    }
+  ],
+  "version": 4
+}

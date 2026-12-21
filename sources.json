@@ -1,5 +1,354 @@
 {
   "hax": {
+    "generated": [
+      "build/version.h"
+    ],
+    "attachments": [
+      {
+        "file": "src/xalloc.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/catalog.h",
+        "references": [
+          "src/effort.h",
+          "src/transport/http.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/effort.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/transport/api_error.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/transport/http.h",
+        "references": [
+          "src/transport/sse.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/text/json_scan.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/model_meta.h",
+        "references": [
+          "src/effort.h",
+          "src/transport/http.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/system/clock.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/config.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/diag.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/session_prune.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/system/fs.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/system/git.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/system/path.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/system/rand.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/display_safe.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/width.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/agent_env.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/transcript.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/providers/registry.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/terminal/interrupt.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/tools/bash_env.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/tools/task_registry.h",
+        "references": [
+          "src/tool.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/render/ctrl_strip.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/utf8.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/tools/output_cap.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/system/keepawake.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "tests/harness.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/providers/chat_body.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/wire.h",
+        "references": [
+          "src/provider.h",
+          "src/providers/chat_events.h",
+          "src/providers/anthropic_body.h",
+          "src/providers/anthropic_events.h",
+          "src/providers/chat_body.h",
+          "src/providers/responses_body.h",
+          "src/providers/responses_events.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/anthropic_body.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/anthropic_events.h",
+        "references": [
+          "src/buf.h",
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/responses_body.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/responses_events.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/http_provider.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/anthropic_models.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/openai_models.h",
+        "references": [
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/providers/provider_config.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/providers/stream_retry.h",
+        "references": [
+          "src/provider.h",
+          "src/transport/http.h",
+          "src/transport/sse.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/text/placeholder.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/url.h",
+        "references": [
+          "src/buf.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/system/fd.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/diff.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/tools/path_preprocess.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/oneshot.h",
+        "references": [
+          "src/agent_core.h",
+          "src/provider.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/agent_stats.h",
+        "references": [
+          "src/catalog.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/render/markdown.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/render/md_print.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/terminal/ansi.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/terminal/width.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/tools/bash_process.h",
+        "references": [
+          "src/tool.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/transport/retry.h",
+        "references": [
+          "src/transport/http.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "tests/loopback.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/base64.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/shell_quote.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/text/utf8_sanitize.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/tools/image_sniff.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/transport/sse.h",
+        "references": [
+          "src/buf.h"
+        ],
+        "external": []
+      }
+    ],
     "topics": [
       {
         "id": 1,
@@ -103,7 +452,7 @@
       },
       {
         "id": 5,
-        "title": "组装流式响应",
+        "title": "组装模型响应",
         "pins": [
           [
             35,
@@ -438,7 +787,10 @@
     "commit": "3934a1c744c6a219dace95d3543be71fad3eca4d",
     "files": [
       {
-        "file": "001_buf.h",
+        "file": "src/buf.h",
+        "order": 1,
+        "page": "hax-001_buf.h.html",
+        "dependencies": [],
         "original": "src/buf.h",
         "stage": 1,
         "category": "闭环",
@@ -471,7 +823,12 @@
         ]
       },
       {
-        "file": "002_buf.c",
+        "file": "src/buf.c",
+        "order": 2,
+        "page": "hax-002_buf.c.html",
+        "dependencies": [
+          "src/xalloc.h"
+        ],
         "original": "src/buf.c",
         "stage": 1,
         "category": "闭环",
@@ -481,11 +838,9 @@
         ],
         "code": 57,
         "includes": [
-          "001_buf.h"
+          "src/buf.h"
         ],
-        "external": [
-          "xalloc.h"
-        ],
+        "external": [],
         "lines": [
           23,
           40,
@@ -493,7 +848,10 @@
         ]
       },
       {
-        "file": "003_item.h",
+        "file": "src/item.h",
+        "order": 3,
+        "page": "hax-003_item.h.html",
+        "dependencies": [],
         "original": "src/item.h",
         "stage": 1,
         "category": "闭环",
@@ -528,7 +886,12 @@
         ]
       },
       {
-        "file": "004_item.c",
+        "file": "src/item.c",
+        "order": 4,
+        "page": "hax-004_item.c.html",
+        "dependencies": [
+          "src/xalloc.h"
+        ],
         "original": "src/item.c",
         "stage": 1,
         "category": "闭环",
@@ -538,18 +901,19 @@
         ],
         "code": 118,
         "includes": [
-          "003_item.h"
+          "src/item.h"
         ],
-        "external": [
-          "xalloc.h"
-        ],
+        "external": [],
         "lines": [
           81,
           107
         ]
       },
       {
-        "file": "005_tool_schema.h",
+        "file": "src/tool_schema.h",
+        "order": 5,
+        "page": "hax-005_tool_schema.h.html",
+        "dependencies": [],
         "original": "src/tool_schema.h",
         "stage": 2,
         "category": "闭环",
@@ -582,7 +946,10 @@
         ]
       },
       {
-        "file": "006_tool_schema.c",
+        "file": "src/tool_schema.c",
+        "order": 6,
+        "page": "hax-006_tool_schema.c.html",
+        "dependencies": [],
         "original": "src/tool_schema.c",
         "stage": 2,
         "category": "闭环",
@@ -592,7 +959,7 @@
         ],
         "code": 36,
         "includes": [
-          "005_tool_schema.h"
+          "src/tool_schema.h"
         ],
         "external": [],
         "lines": [
@@ -601,7 +968,10 @@
         ]
       },
       {
-        "file": "007_tool.h",
+        "file": "src/tool.h",
+        "order": 7,
+        "page": "hax-007_tool.h.html",
+        "dependencies": [],
         "original": "src/tool.h",
         "stage": 2,
         "category": "闭环",
@@ -627,8 +997,8 @@
         ],
         "code": 47,
         "includes": [
-          "003_item.h",
-          "005_tool_schema.h"
+          "src/item.h",
+          "src/tool_schema.h"
         ],
         "external": [],
         "lines": [
@@ -637,7 +1007,15 @@
         ]
       },
       {
-        "file": "008_provider.h",
+        "file": "src/provider.h",
+        "order": 8,
+        "page": "hax-008_provider.h.html",
+        "dependencies": [
+          "src/catalog.h",
+          "src/effort.h",
+          "src/transport/api_error.h",
+          "src/transport/http.h"
+        ],
         "original": "src/provider.h",
         "stage": 2,
         "category": "闭环",
@@ -662,14 +1040,9 @@
         ],
         "code": 162,
         "includes": [
-          "003_item.h"
+          "src/item.h"
         ],
-        "external": [
-          "catalog.h",
-          "effort.h",
-          "transport/api_error.h",
-          "transport/http.h"
-        ],
+        "external": [],
         "lines": [
           42,
           55,
@@ -677,7 +1050,13 @@
         ]
       },
       {
-        "file": "009_provider.c",
+        "file": "src/provider.c",
+        "order": 9,
+        "page": "hax-009_provider.c.html",
+        "dependencies": [
+          "src/xalloc.h",
+          "src/text/json_scan.h"
+        ],
         "original": "src/provider.c",
         "stage": 2,
         "category": "延伸",
@@ -685,13 +1064,10 @@
         "topics": [],
         "code": 136,
         "includes": [
-          "008_provider.h",
-          "003_item.h"
+          "src/provider.h",
+          "src/item.h"
         ],
-        "external": [
-          "xalloc.h",
-          "text/json_scan.h"
-        ],
+        "external": [],
         "lines": [
           127,
           135,
@@ -699,7 +1075,10 @@
         ]
       },
       {
-        "file": "010_turn.h",
+        "file": "src/turn.h",
+        "order": 10,
+        "page": "hax-010_turn.h.html",
+        "dependencies": [],
         "original": "src/turn.h",
         "stage": 3,
         "category": "闭环",
@@ -723,8 +1102,8 @@
         ],
         "code": 34,
         "includes": [
-          "001_buf.h",
-          "008_provider.h"
+          "src/buf.h",
+          "src/provider.h"
         ],
         "external": [],
         "lines": [
@@ -733,7 +1112,12 @@
         ]
       },
       {
-        "file": "011_turn.c",
+        "file": "src/turn.c",
+        "order": 11,
+        "page": "hax-011_turn.c.html",
+        "dependencies": [
+          "src/xalloc.h"
+        ],
         "original": "src/turn.c",
         "stage": 3,
         "category": "闭环",
@@ -743,14 +1127,12 @@
         ],
         "code": 212,
         "includes": [
-          "010_turn.h",
-          "001_buf.h",
-          "003_item.h",
-          "008_provider.h"
+          "src/turn.h",
+          "src/buf.h",
+          "src/item.h",
+          "src/provider.h"
         ],
-        "external": [
-          "xalloc.h"
-        ],
+        "external": [],
         "lines": [
           182,
           140,
@@ -759,7 +1141,10 @@
         ]
       },
       {
-        "file": "012_chat_events.h",
+        "file": "src/providers/chat_events.h",
+        "order": 12,
+        "page": "hax-012_chat_events.h.html",
+        "dependencies": [],
         "original": "src/providers/chat_events.h",
         "stage": 3,
         "category": "闭环",
@@ -771,8 +1156,8 @@
         ],
         "code": 41,
         "includes": [
-          "001_buf.h",
-          "008_provider.h"
+          "src/buf.h",
+          "src/provider.h"
         ],
         "external": [],
         "lines": [
@@ -781,7 +1166,12 @@
         ]
       },
       {
-        "file": "013_chat_events.c",
+        "file": "src/providers/chat_events.c",
+        "order": 13,
+        "page": "hax-013_chat_events.c.html",
+        "dependencies": [
+          "src/xalloc.h"
+        ],
         "original": "src/providers/chat_events.c",
         "stage": 3,
         "category": "闭环",
@@ -791,13 +1181,11 @@
         ],
         "code": 477,
         "includes": [
-          "012_chat_events.h",
-          "001_buf.h",
-          "008_provider.h"
+          "src/providers/chat_events.h",
+          "src/buf.h",
+          "src/provider.h"
         ],
-        "external": [
-          "xalloc.h"
-        ],
+        "external": [],
         "lines": [
           518,
           490,
@@ -805,7 +1193,10 @@
         ]
       },
       {
-        "file": "014_agent_usage.h",
+        "file": "src/agent_usage.h",
+        "order": 14,
+        "page": "hax-014_agent_usage.h.html",
+        "dependencies": [],
         "original": "src/agent_usage.h",
         "stage": 3,
         "category": "闭环",
@@ -829,7 +1220,7 @@
         ],
         "code": 28,
         "includes": [
-          "008_provider.h"
+          "src/provider.h"
         ],
         "external": [],
         "lines": [
@@ -838,7 +1229,15 @@
         ]
       },
       {
-        "file": "015_agent_usage.c",
+        "file": "src/agent_usage.c",
+        "order": 15,
+        "page": "hax-015_agent_usage.c.html",
+        "dependencies": [
+          "src/catalog.h",
+          "src/model_meta.h",
+          "src/xalloc.h",
+          "src/system/clock.h"
+        ],
         "original": "src/agent_usage.c",
         "stage": 3,
         "category": "保障",
@@ -848,16 +1247,11 @@
         ],
         "code": 139,
         "includes": [
-          "014_agent_usage.h",
-          "003_item.h",
-          "008_provider.h"
+          "src/agent_usage.h",
+          "src/item.h",
+          "src/provider.h"
         ],
-        "external": [
-          "catalog.h",
-          "model_meta.h",
-          "xalloc.h",
-          "system/clock.h"
-        ],
+        "external": [],
         "lines": [
           21,
           27,
@@ -865,7 +1259,12 @@
         ]
       },
       {
-        "file": "016_agent_stream.h",
+        "file": "src/agent_stream.h",
+        "order": 16,
+        "page": "hax-016_agent_stream.h.html",
+        "dependencies": [
+          "src/transport/api_error.h"
+        ],
         "original": "src/agent_stream.h",
         "stage": 3,
         "category": "闭环",
@@ -889,20 +1288,24 @@
         ],
         "code": 29,
         "includes": [
-          "014_agent_usage.h",
-          "008_provider.h",
-          "010_turn.h"
+          "src/agent_usage.h",
+          "src/provider.h",
+          "src/turn.h"
         ],
-        "external": [
-          "transport/api_error.h"
-        ],
+        "external": [],
         "lines": [
           25,
           42
         ]
       },
       {
-        "file": "017_agent_stream.c",
+        "file": "src/agent_stream.c",
+        "order": 17,
+        "page": "hax-017_agent_stream.c.html",
+        "dependencies": [
+          "src/xalloc.h",
+          "src/transport/api_error.h"
+        ],
         "original": "src/agent_stream.c",
         "stage": 3,
         "category": "闭环",
@@ -914,16 +1317,13 @@
         ],
         "code": 110,
         "includes": [
-          "016_agent_stream.h",
-          "014_agent_usage.h",
-          "003_item.h",
-          "008_provider.h",
-          "010_turn.h"
+          "src/agent_stream.h",
+          "src/agent_usage.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/turn.h"
         ],
-        "external": [
-          "xalloc.h",
-          "transport/api_error.h"
-        ],
+        "external": [],
         "lines": [
           40,
           73,
@@ -931,7 +1331,10 @@
         ]
       },
       {
-        "file": "018_session.h",
+        "file": "src/session.h",
+        "order": 18,
+        "page": "hax-018_session.h.html",
+        "dependencies": [],
         "original": "src/session.h",
         "stage": 4,
         "category": "闭环",
@@ -954,7 +1357,7 @@
         ],
         "code": 87,
         "includes": [
-          "003_item.h"
+          "src/item.h"
         ],
         "external": [],
         "lines": [
@@ -964,7 +1367,22 @@
         ]
       },
       {
-        "file": "019_session.c",
+        "file": "src/session.c",
+        "order": 19,
+        "page": "hax-019_session.c.html",
+        "dependencies": [
+          "src/config.h",
+          "src/diag.h",
+          "src/session_prune.h",
+          "src/xalloc.h",
+          "src/system/fs.h",
+          "src/system/git.h",
+          "src/system/path.h",
+          "src/system/rand.h",
+          "src/text/display_safe.h",
+          "src/text/width.h",
+          "build/version.h"
+        ],
         "original": "src/session.c",
         "stage": 4,
         "category": "保障",
@@ -974,22 +1392,10 @@
         ],
         "code": 1264,
         "includes": [
-          "018_session.h",
-          "003_item.h"
+          "src/session.h",
+          "src/item.h"
         ],
-        "external": [
-          "config.h",
-          "diag.h",
-          "session_prune.h",
-          "version.h",
-          "xalloc.h",
-          "system/fs.h",
-          "system/git.h",
-          "system/path.h",
-          "system/rand.h",
-          "text/display_safe.h",
-          "text/width.h"
-        ],
+        "external": [],
         "lines": [
           499,
           518,
@@ -997,7 +1403,10 @@
         ]
       },
       {
-        "file": "020_agent_core.h",
+        "file": "src/agent_core.h",
+        "order": 20,
+        "page": "hax-020_agent_core.h.html",
+        "dependencies": [],
         "original": "src/agent_core.h",
         "stage": 4,
         "category": "闭环",
@@ -1021,9 +1430,9 @@
         ],
         "code": 99,
         "includes": [
-          "016_agent_stream.h",
-          "008_provider.h",
-          "007_tool.h"
+          "src/agent_stream.h",
+          "src/provider.h",
+          "src/tool.h"
         ],
         "external": [],
         "lines": [
@@ -1033,7 +1442,22 @@
         ]
       },
       {
-        "file": "021_agent_core.c",
+        "file": "src/agent_core.c",
+        "order": 21,
+        "page": "hax-021_agent_core.c.html",
+        "dependencies": [
+          "src/agent_env.h",
+          "src/config.h",
+          "src/diag.h",
+          "src/effort.h",
+          "src/model_meta.h",
+          "src/transcript.h",
+          "src/xalloc.h",
+          "src/providers/registry.h",
+          "src/terminal/interrupt.h",
+          "src/tools/bash_env.h",
+          "src/tools/task_registry.h"
+        ],
         "original": "src/agent_core.c",
         "stage": 4,
         "category": "闭环",
@@ -1046,29 +1470,17 @@
         ],
         "code": 572,
         "includes": [
-          "020_agent_core.h",
-          "016_agent_stream.h",
-          "014_agent_usage.h",
-          "001_buf.h",
-          "003_item.h",
-          "008_provider.h",
-          "018_session.h",
-          "007_tool.h",
-          "010_turn.h"
+          "src/agent_core.h",
+          "src/agent_stream.h",
+          "src/agent_usage.h",
+          "src/buf.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/session.h",
+          "src/tool.h",
+          "src/turn.h"
         ],
-        "external": [
-          "agent_env.h",
-          "config.h",
-          "diag.h",
-          "effort.h",
-          "model_meta.h",
-          "transcript.h",
-          "xalloc.h",
-          "providers/registry.h",
-          "terminal/interrupt.h",
-          "tools/bash_env.h",
-          "tools/task_registry.h"
-        ],
+        "external": [],
         "lines": [
           81,
           369,
@@ -1077,7 +1489,10 @@
         ]
       },
       {
-        "file": "022_agent_tool.h",
+        "file": "src/agent_tool.h",
+        "order": 22,
+        "page": "hax-022_agent_tool.h.html",
+        "dependencies": [],
         "original": "src/agent_tool.h",
         "stage": 4,
         "category": "闭环",
@@ -1098,8 +1513,8 @@
         ],
         "code": 18,
         "includes": [
-          "003_item.h",
-          "007_tool.h"
+          "src/item.h",
+          "src/tool.h"
         ],
         "external": [],
         "lines": [
@@ -1108,7 +1523,13 @@
         ]
       },
       {
-        "file": "023_agent_tool.c",
+        "file": "src/agent_tool.c",
+        "order": 23,
+        "page": "hax-023_agent_tool.c.html",
+        "dependencies": [
+          "src/xalloc.h",
+          "src/render/ctrl_strip.h"
+        ],
         "original": "src/agent_tool.c",
         "stage": 4,
         "category": "闭环",
@@ -1120,15 +1541,12 @@
         ],
         "code": 89,
         "includes": [
-          "022_agent_tool.h",
-          "020_agent_core.h",
-          "003_item.h",
-          "007_tool.h"
+          "src/agent_tool.h",
+          "src/agent_core.h",
+          "src/item.h",
+          "src/tool.h"
         ],
-        "external": [
-          "xalloc.h",
-          "render/ctrl_strip.h"
-        ],
+        "external": [],
         "lines": [
           14,
           33,
@@ -1137,7 +1555,10 @@
         ]
       },
       {
-        "file": "024_compact_text.h",
+        "file": "src/compact_text.h",
+        "order": 24,
+        "page": "hax-024_compact_text.h.html",
+        "dependencies": [],
         "original": "src/compact_text.h",
         "stage": 5,
         "category": "保障",
@@ -1154,7 +1575,14 @@
         ]
       },
       {
-        "file": "025_compact_text.c",
+        "file": "src/compact_text.c",
+        "order": 25,
+        "page": "hax-025_compact_text.c.html",
+        "dependencies": [
+          "src/xalloc.h",
+          "src/text/utf8.h",
+          "src/tools/output_cap.h"
+        ],
         "original": "src/compact_text.c",
         "stage": 5,
         "category": "保障",
@@ -1164,15 +1592,11 @@
         ],
         "code": 295,
         "includes": [
-          "024_compact_text.h",
-          "001_buf.h",
-          "003_item.h"
+          "src/compact_text.h",
+          "src/buf.h",
+          "src/item.h"
         ],
-        "external": [
-          "xalloc.h",
-          "text/utf8.h",
-          "tools/output_cap.h"
-        ],
+        "external": [],
         "lines": [
           224,
           275,
@@ -1180,7 +1604,10 @@
         ]
       },
       {
-        "file": "026_compact.h",
+        "file": "src/compact.h",
+        "order": 26,
+        "page": "hax-026_compact.h.html",
+        "dependencies": [],
         "original": "src/compact.h",
         "stage": 5,
         "category": "闭环",
@@ -1201,8 +1628,8 @@
         ],
         "code": 49,
         "includes": [
-          "016_agent_stream.h",
-          "008_provider.h"
+          "src/agent_stream.h",
+          "src/provider.h"
         ],
         "external": [],
         "lines": [
@@ -1212,7 +1639,14 @@
         ]
       },
       {
-        "file": "027_compact.c",
+        "file": "src/compact.c",
+        "order": 27,
+        "page": "hax-027_compact.c.html",
+        "dependencies": [
+          "src/config.h",
+          "src/model_meta.h",
+          "src/xalloc.h"
+        ],
         "original": "src/compact.c",
         "stage": 5,
         "category": "保障",
@@ -1222,21 +1656,17 @@
         ],
         "code": 410,
         "includes": [
-          "026_compact.h",
-          "020_agent_core.h",
-          "016_agent_stream.h",
-          "014_agent_usage.h",
-          "024_compact_text.h",
-          "003_item.h",
-          "008_provider.h",
-          "018_session.h",
-          "010_turn.h"
+          "src/compact.h",
+          "src/agent_core.h",
+          "src/agent_stream.h",
+          "src/agent_usage.h",
+          "src/compact_text.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/session.h",
+          "src/turn.h"
         ],
-        "external": [
-          "config.h",
-          "model_meta.h",
-          "xalloc.h"
-        ],
+        "external": [],
         "lines": [
           110,
           363,
@@ -1245,7 +1675,10 @@
         ]
       },
       {
-        "file": "028_agent_loop.h",
+        "file": "src/agent_loop.h",
+        "order": 28,
+        "page": "hax-028_agent_loop.h.html",
+        "dependencies": [],
         "original": "src/agent_loop.h",
         "stage": 6,
         "category": "闭环",
@@ -1266,10 +1699,10 @@
         ],
         "code": 69,
         "includes": [
-          "020_agent_core.h",
-          "016_agent_stream.h",
-          "026_compact.h",
-          "008_provider.h"
+          "src/agent_core.h",
+          "src/agent_stream.h",
+          "src/compact.h",
+          "src/provider.h"
         ],
         "external": [],
         "lines": [
@@ -1279,7 +1712,16 @@
         ]
       },
       {
-        "file": "029_agent_loop.c",
+        "file": "src/agent_loop.c",
+        "order": 29,
+        "page": "hax-029_agent_loop.c.html",
+        "dependencies": [
+          "src/model_meta.h",
+          "src/transcript.h",
+          "src/xalloc.h",
+          "src/system/keepawake.h",
+          "src/tools/task_registry.h"
+        ],
         "original": "src/agent_loop.c",
         "stage": 6,
         "category": "闭环",
@@ -1296,25 +1738,19 @@
         ],
         "code": 347,
         "includes": [
-          "028_agent_loop.h",
-          "020_agent_core.h",
-          "016_agent_stream.h",
-          "022_agent_tool.h",
-          "014_agent_usage.h",
-          "026_compact.h",
-          "003_item.h",
-          "008_provider.h",
-          "018_session.h",
-          "007_tool.h",
-          "010_turn.h"
+          "src/agent_loop.h",
+          "src/agent_core.h",
+          "src/agent_stream.h",
+          "src/agent_tool.h",
+          "src/agent_usage.h",
+          "src/compact.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/session.h",
+          "src/tool.h",
+          "src/turn.h"
         ],
-        "external": [
-          "model_meta.h",
-          "transcript.h",
-          "xalloc.h",
-          "system/keepawake.h",
-          "tools/task_registry.h"
-        ],
+        "external": [],
         "lines": [
           250,
           382,
@@ -1324,7 +1760,10 @@
         ]
       },
       {
-        "file": "030_mock.h",
+        "file": "src/providers/mock.h",
+        "order": 30,
+        "page": "hax-030_mock.h.html",
+        "dependencies": [],
         "original": "src/providers/mock.h",
         "stage": 7,
         "category": "延伸",
@@ -1332,7 +1771,7 @@
         "topics": [],
         "code": 6,
         "includes": [
-          "008_provider.h"
+          "src/provider.h"
         ],
         "external": [],
         "lines": [
@@ -1340,7 +1779,19 @@
         ]
       },
       {
-        "file": "031_mock.c",
+        "file": "src/providers/mock.c",
+        "order": 31,
+        "page": "hax-031_mock.c.html",
+        "dependencies": [
+          "src/config.h",
+          "src/model_meta.h",
+          "src/xalloc.h",
+          "src/providers/registry.h",
+          "src/system/rand.h",
+          "src/text/utf8.h",
+          "src/transport/api_error.h",
+          "src/transport/http.h"
+        ],
         "original": "src/providers/mock.c",
         "stage": 7,
         "category": "延伸",
@@ -1348,29 +1799,25 @@
         "topics": [],
         "code": 593,
         "includes": [
-          "030_mock.h",
-          "001_buf.h",
-          "003_item.h",
-          "008_provider.h",
-          "005_tool_schema.h"
+          "src/providers/mock.h",
+          "src/buf.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/tool_schema.h"
         ],
-        "external": [
-          "config.h",
-          "model_meta.h",
-          "xalloc.h",
-          "providers/registry.h",
-          "system/rand.h",
-          "text/utf8.h",
-          "transport/api_error.h",
-          "transport/http.h"
-        ],
+        "external": [],
         "lines": [
           637,
           683
         ]
       },
       {
-        "file": "032_test_turn.c",
+        "file": "tests/test_turn.c",
+        "order": 32,
+        "page": "hax-032_test_turn.c.html",
+        "dependencies": [
+          "tests/harness.h"
+        ],
         "original": "tests/test_turn.c",
         "stage": 7,
         "category": "验证",
@@ -1380,13 +1827,11 @@
         ],
         "code": 507,
         "includes": [
-          "003_item.h",
-          "008_provider.h",
-          "010_turn.h"
+          "src/item.h",
+          "src/provider.h",
+          "src/turn.h"
         ],
-        "external": [
-          "harness.h"
-        ],
+        "external": [],
         "lines": [
           126,
           148,
@@ -1394,7 +1839,17 @@
         ]
       },
       {
-        "file": "033_test_agent_loop.c",
+        "file": "tests/test_agent_loop.c",
+        "order": 33,
+        "page": "hax-033_test_agent_loop.c.html",
+        "dependencies": [
+          "src/config.h",
+          "tests/harness.h",
+          "src/xalloc.h",
+          "src/tools/task_registry.h",
+          "src/transport/api_error.h",
+          "src/transport/http.h"
+        ],
         "original": "tests/test_agent_loop.c",
         "stage": 7,
         "category": "验证",
@@ -1406,32 +1861,34 @@
         ],
         "code": 1314,
         "includes": [
-          "020_agent_core.h",
-          "028_agent_loop.h",
-          "016_agent_stream.h",
-          "022_agent_tool.h",
-          "026_compact.h",
-          "003_item.h",
-          "008_provider.h",
-          "018_session.h",
-          "007_tool.h",
-          "010_turn.h"
+          "src/agent_core.h",
+          "src/agent_loop.h",
+          "src/agent_stream.h",
+          "src/agent_tool.h",
+          "src/compact.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/session.h",
+          "src/tool.h",
+          "src/turn.h"
         ],
-        "external": [
-          "config.h",
-          "harness.h",
-          "xalloc.h",
-          "tools/task_registry.h",
-          "transport/api_error.h",
-          "transport/http.h"
-        ],
+        "external": [],
         "lines": [
           213,
           355
         ]
       },
       {
-        "file": "034_chat_body.c",
+        "file": "src/providers/chat_body.c",
+        "order": 34,
+        "page": "hax-034_chat_body.c.html",
+        "dependencies": [
+          "src/providers/chat_body.h",
+          "src/catalog.h",
+          "src/diag.h",
+          "src/xalloc.h",
+          "src/providers/wire.h"
+        ],
         "original": "src/providers/chat_body.c",
         "stage": 8,
         "category": "闭环",
@@ -1442,19 +1899,13 @@
         ],
         "code": 338,
         "includes": [
-          "001_buf.h",
-          "003_item.h",
-          "008_provider.h",
-          "005_tool_schema.h",
-          "012_chat_events.h"
+          "src/buf.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/tool_schema.h",
+          "src/providers/chat_events.h"
         ],
-        "external": [
-          "providers/chat_body.h",
-          "catalog.h",
-          "diag.h",
-          "xalloc.h",
-          "providers/wire.h"
-        ],
+        "external": [],
         "lines": [
           224,
           361,
@@ -1463,7 +1914,17 @@
         ]
       },
       {
-        "file": "035_wire.c",
+        "file": "src/providers/wire.c",
+        "order": 35,
+        "page": "hax-035_wire.c.html",
+        "dependencies": [
+          "src/providers/wire.h",
+          "src/providers/anthropic_body.h",
+          "src/providers/anthropic_events.h",
+          "src/providers/chat_body.h",
+          "src/providers/responses_body.h",
+          "src/providers/responses_events.h"
+        ],
         "original": "src/providers/wire.c",
         "stage": 8,
         "category": "闭环",
@@ -1474,18 +1935,11 @@
         ],
         "code": 155,
         "includes": [
-          "003_item.h",
-          "008_provider.h",
-          "012_chat_events.h"
+          "src/item.h",
+          "src/provider.h",
+          "src/providers/chat_events.h"
         ],
-        "external": [
-          "providers/wire.h",
-          "providers/anthropic_body.h",
-          "providers/anthropic_events.h",
-          "providers/chat_body.h",
-          "providers/responses_body.h",
-          "providers/responses_events.h"
-        ],
+        "external": [],
         "lines": [
           17,
           43,
@@ -1493,7 +1947,31 @@
         ]
       },
       {
-        "file": "036_http_provider.c",
+        "file": "src/providers/http_provider.c",
+        "order": 36,
+        "page": "hax-036_http_provider.c.html",
+        "dependencies": [
+          "src/providers/http_provider.h",
+          "src/catalog.h",
+          "src/config.h",
+          "src/diag.h",
+          "src/effort.h",
+          "src/model_meta.h",
+          "src/xalloc.h",
+          "src/providers/anthropic_body.h",
+          "src/providers/anthropic_models.h",
+          "src/providers/chat_body.h",
+          "src/providers/openai_models.h",
+          "src/providers/provider_config.h",
+          "src/providers/registry.h",
+          "src/providers/responses_body.h",
+          "src/providers/stream_retry.h",
+          "src/providers/wire.h",
+          "src/text/placeholder.h",
+          "src/text/url.h",
+          "src/transport/api_error.h",
+          "src/transport/http.h"
+        ],
         "original": "src/providers/http_provider.c",
         "stage": 8,
         "category": "闭环",
@@ -1503,31 +1981,10 @@
         ],
         "code": 903,
         "includes": [
-          "003_item.h",
-          "008_provider.h"
+          "src/item.h",
+          "src/provider.h"
         ],
-        "external": [
-          "providers/http_provider.h",
-          "catalog.h",
-          "config.h",
-          "diag.h",
-          "effort.h",
-          "model_meta.h",
-          "xalloc.h",
-          "providers/anthropic_body.h",
-          "providers/anthropic_models.h",
-          "providers/chat_body.h",
-          "providers/openai_models.h",
-          "providers/provider_config.h",
-          "providers/registry.h",
-          "providers/responses_body.h",
-          "providers/stream_retry.h",
-          "providers/wire.h",
-          "text/placeholder.h",
-          "text/url.h",
-          "transport/api_error.h",
-          "transport/http.h"
-        ],
+        "external": [],
         "lines": [
           1071,
           403,
@@ -1536,7 +1993,16 @@
         ]
       },
       {
-        "file": "037_fs.c",
+        "file": "src/system/fs.c",
+        "order": 37,
+        "page": "hax-037_fs.c.html",
+        "dependencies": [
+          "src/system/fs.h",
+          "src/xalloc.h",
+          "src/system/fd.h",
+          "src/system/path.h",
+          "src/text/diff.h"
+        ],
         "original": "src/system/fs.c",
         "stage": 8,
         "category": "闭环",
@@ -1546,13 +2012,7 @@
         ],
         "code": 397,
         "includes": [],
-        "external": [
-          "system/fs.h",
-          "xalloc.h",
-          "system/fd.h",
-          "system/path.h",
-          "text/diff.h"
-        ],
+        "external": [],
         "lines": [
           242,
           281,
@@ -1560,7 +2020,15 @@
         ]
       },
       {
-        "file": "038_write.c",
+        "file": "src/tools/write.c",
+        "order": 38,
+        "page": "hax-038_write.c.html",
+        "dependencies": [
+          "src/xalloc.h",
+          "src/system/fs.h",
+          "src/system/path.h",
+          "src/tools/path_preprocess.h"
+        ],
         "original": "src/tools/write.c",
         "stage": 8,
         "category": "闭环",
@@ -1571,15 +2039,10 @@
         ],
         "code": 88,
         "includes": [
-          "007_tool.h",
-          "005_tool_schema.h"
+          "src/tool.h",
+          "src/tool_schema.h"
         ],
-        "external": [
-          "xalloc.h",
-          "system/fs.h",
-          "system/path.h",
-          "tools/path_preprocess.h"
-        ],
+        "external": [],
         "lines": [
           95,
           26,
@@ -1588,7 +2051,14 @@
         ]
       },
       {
-        "file": "039_test_write.c",
+        "file": "tests/tools/test_write.c",
+        "order": 39,
+        "page": "hax-039_test_write.c.html",
+        "dependencies": [
+          "tests/harness.h",
+          "src/xalloc.h",
+          "src/system/fs.h"
+        ],
         "original": "tests/tools/test_write.c",
         "stage": 8,
         "category": "验证",
@@ -1598,13 +2068,9 @@
         ],
         "code": 221,
         "includes": [
-          "007_tool.h"
+          "src/tool.h"
         ],
-        "external": [
-          "harness.h",
-          "xalloc.h",
-          "system/fs.h"
-        ],
+        "external": [],
         "lines": [
           29,
           50,
@@ -1613,7 +2079,25 @@
         ]
       },
       {
-        "file": "040_oneshot.c",
+        "file": "src/oneshot.c",
+        "order": 40,
+        "page": "hax-040_oneshot.c.html",
+        "dependencies": [
+          "src/oneshot.h",
+          "src/agent_stats.h",
+          "src/catalog.h",
+          "src/config.h",
+          "src/diag.h",
+          "src/model_meta.h",
+          "src/transcript.h",
+          "src/render/markdown.h",
+          "src/render/md_print.h",
+          "src/system/clock.h",
+          "src/terminal/ansi.h",
+          "src/terminal/interrupt.h",
+          "src/terminal/width.h",
+          "src/tools/bash_process.h"
+        ],
         "original": "src/oneshot.c",
         "stage": 9,
         "category": "闭环",
@@ -1625,31 +2109,16 @@
         ],
         "code": 544,
         "includes": [
-          "020_agent_core.h",
-          "028_agent_loop.h",
-          "016_agent_stream.h",
-          "001_buf.h",
-          "026_compact.h",
-          "003_item.h",
-          "008_provider.h",
-          "018_session.h"
+          "src/agent_core.h",
+          "src/agent_loop.h",
+          "src/agent_stream.h",
+          "src/buf.h",
+          "src/compact.h",
+          "src/item.h",
+          "src/provider.h",
+          "src/session.h"
         ],
-        "external": [
-          "oneshot.h",
-          "agent_stats.h",
-          "catalog.h",
-          "config.h",
-          "diag.h",
-          "model_meta.h",
-          "transcript.h",
-          "render/markdown.h",
-          "render/md_print.h",
-          "system/clock.h",
-          "terminal/ansi.h",
-          "terminal/interrupt.h",
-          "terminal/width.h",
-          "tools/bash_process.h"
-        ],
+        "external": [],
         "lines": [
           438,
           529,
@@ -1658,7 +2127,16 @@
         ]
       },
       {
-        "file": "041_stream_retry.c",
+        "file": "src/providers/stream_retry.c",
+        "order": 41,
+        "page": "hax-041_stream_retry.c.html",
+        "dependencies": [
+          "src/providers/stream_retry.h",
+          "src/xalloc.h",
+          "src/transport/api_error.h",
+          "src/transport/http.h",
+          "src/transport/retry.h"
+        ],
         "original": "src/providers/stream_retry.c",
         "stage": 9,
         "category": "保障",
@@ -1668,16 +2146,10 @@
         ],
         "code": 99,
         "includes": [
-          "003_item.h",
-          "008_provider.h"
+          "src/item.h",
+          "src/provider.h"
         ],
-        "external": [
-          "providers/stream_retry.h",
-          "xalloc.h",
-          "transport/api_error.h",
-          "transport/http.h",
-          "transport/retry.h"
-        ],
+        "external": [],
         "lines": [
           14,
           28,
@@ -1686,7 +2158,16 @@
         ]
       },
       {
-        "file": "042_test_stream_retry.c",
+        "file": "tests/providers/test_stream_retry.c",
+        "order": 42,
+        "page": "hax-042_test_stream_retry.c.html",
+        "dependencies": [
+          "tests/harness.h",
+          "tests/loopback.h",
+          "src/xalloc.h",
+          "src/providers/stream_retry.h",
+          "src/transport/http.h"
+        ],
         "original": "tests/providers/test_stream_retry.c",
         "stage": 9,
         "category": "验证",
@@ -1696,16 +2177,10 @@
         ],
         "code": 409,
         "includes": [
-          "003_item.h",
-          "008_provider.h"
+          "src/item.h",
+          "src/provider.h"
         ],
-        "external": [
-          "harness.h",
-          "loopback.h",
-          "xalloc.h",
-          "providers/stream_retry.h",
-          "transport/http.h"
-        ],
+        "external": [],
         "lines": [
           301,
           363,
@@ -1714,7 +2189,15 @@
         ]
       },
       {
-        "file": "043_test_session.c",
+        "file": "tests/test_session.c",
+        "order": 43,
+        "page": "hax-043_test_session.c.html",
+        "dependencies": [
+          "tests/harness.h",
+          "src/xalloc.h",
+          "src/system/fs.h",
+          "src/system/git.h"
+        ],
         "original": "tests/test_session.c",
         "stage": 9,
         "category": "验证",
@@ -1724,15 +2207,10 @@
         ],
         "code": 1002,
         "includes": [
-          "003_item.h",
-          "018_session.h"
+          "src/item.h",
+          "src/session.h"
         ],
-        "external": [
-          "harness.h",
-          "xalloc.h",
-          "system/fs.h",
-          "system/git.h"
-        ],
+        "external": [],
         "lines": [
           242,
           394,
@@ -1741,7 +2219,20 @@
         ]
       },
       {
-        "file": "044_read.c",
+        "file": "src/tools/read.c",
+        "order": 44,
+        "page": "hax-044_read.c.html",
+        "dependencies": [
+          "src/xalloc.h",
+          "src/system/fs.h",
+          "src/system/path.h",
+          "src/text/base64.h",
+          "src/text/shell_quote.h",
+          "src/text/utf8_sanitize.h",
+          "src/tools/image_sniff.h",
+          "src/tools/output_cap.h",
+          "src/tools/path_preprocess.h"
+        ],
         "original": "src/tools/read.c",
         "stage": 9,
         "category": "闭环",
@@ -1751,22 +2242,12 @@
         ],
         "code": 537,
         "includes": [
-          "001_buf.h",
-          "003_item.h",
-          "007_tool.h",
-          "005_tool_schema.h"
+          "src/buf.h",
+          "src/item.h",
+          "src/tool.h",
+          "src/tool_schema.h"
         ],
-        "external": [
-          "xalloc.h",
-          "system/fs.h",
-          "system/path.h",
-          "text/base64.h",
-          "text/shell_quote.h",
-          "text/utf8_sanitize.h",
-          "tools/image_sniff.h",
-          "tools/output_cap.h",
-          "tools/path_preprocess.h"
-        ],
+        "external": [],
         "lines": [
           626,
           410,
@@ -1777,6 +2258,194 @@
     ]
   },
   "agentc": {
+    "generated": [
+      "build/version.h"
+    ],
+    "attachments": [
+      {
+        "file": "include/net.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/net/net_internal.h",
+        "references": [
+          "include/agentc.h",
+          "include/wire.h",
+          "include/plat.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/plat.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/discover.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/config.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/ext.h",
+        "references": [
+          "include/agentc.h",
+          "include/agent.h",
+          "include/agentc_ext.h",
+          "include/config.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/base/glob.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/core/tools/args.h",
+        "references": [
+          "include/agent.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/oauth.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/status.h",
+        "references": [
+          "include/agentc.h",
+          "include/agentc_ext.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/app/mode.h",
+        "references": [
+          "include/agent.h",
+          "include/session.h",
+          "include/config.h",
+          "src/core/runsession.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/app/policy.h",
+        "references": [
+          "src/core/policy.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/app/project.h",
+        "references": [
+          "src/core/project.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/app/setup.h",
+        "references": [
+          "include/agent.h",
+          "include/config.h",
+          "src/core/select.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/core/prompt.h",
+        "references": [
+          "include/agent.h",
+          "include/config.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/core/prompts.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/mcp.h",
+        "references": [
+          "include/agentc.h",
+          "include/agent.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/settings.h",
+        "references": [
+          "include/agentc.h",
+          "include/agentc_ext.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/ext/registry_int.h",
+        "references": [
+          "include/ext.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/core/tools/engine.h",
+        "references": [
+          "include/agent.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/core/runsession.h",
+        "references": [
+          "include/agent.h",
+          "include/session.h",
+          "include/config.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "include/agentc_ext.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "src/core/project.h",
+        "references": [
+          "include/agentc.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "src/core/select.h",
+        "references": [
+          "include/agent.h",
+          "include/config.h"
+        ],
+        "external": []
+      }
+    ],
     "topics": [
       {
         "id": 1,
@@ -1872,7 +2541,7 @@
       },
       {
         "id": 5,
-        "title": "组装流式响应",
+        "title": "组装模型响应",
         "pins": [
           [
             4,
@@ -2263,7 +2932,10 @@
     "commit": "53292014c08bd71a7f95104f79003dc0e7e015a5",
     "files": [
       {
-        "file": "001_limits.h",
+        "file": "src/base/limits.h",
+        "order": 1,
+        "page": "agentc-001_limits.h.html",
+        "dependencies": [],
         "original": "src/base/limits.h",
         "stage": 1,
         "category": "闭环",
@@ -2298,7 +2970,12 @@
         ]
       },
       {
-        "file": "002_agentc.h",
+        "file": "include/agentc.h",
+        "order": 2,
+        "page": "agentc-002_agentc.h.html",
+        "dependencies": [
+          "build/version.h"
+        ],
         "original": "include/agentc.h",
         "stage": 1,
         "category": "闭环",
@@ -2325,9 +3002,7 @@
         ],
         "code": 106,
         "includes": [],
-        "external": [
-          "version.h"
-        ],
+        "external": [],
         "lines": [
           23,
           35,
@@ -2335,7 +3010,12 @@
         ]
       },
       {
-        "file": "003_wire.h",
+        "file": "include/wire.h",
+        "order": 3,
+        "page": "agentc-003_wire.h.html",
+        "dependencies": [
+          "include/net.h"
+        ],
         "original": "include/wire.h",
         "stage": 1,
         "category": "闭环",
@@ -2362,12 +3042,10 @@
         ],
         "code": 88,
         "includes": [
-          "002_agentc.h",
-          "001_limits.h"
+          "include/agentc.h",
+          "src/base/limits.h"
         ],
-        "external": [
-          "net.h"
-        ],
+        "external": [],
         "lines": [
           89,
           97,
@@ -2376,7 +3054,12 @@
         ]
       },
       {
-        "file": "004_sse.c",
+        "file": "src/wire/sse.c",
+        "order": 4,
+        "page": "agentc-004_sse.c.html",
+        "dependencies": [
+          "src/net/net_internal.h"
+        ],
         "original": "src/wire/sse.c",
         "stage": 1,
         "category": "闭环",
@@ -2386,11 +3069,9 @@
         ],
         "code": 149,
         "includes": [
-          "001_limits.h"
+          "src/base/limits.h"
         ],
-        "external": [
-          "net/net_internal.h"
-        ],
+        "external": [],
         "lines": [
           61,
           129,
@@ -2398,7 +3079,12 @@
         ]
       },
       {
-        "file": "005_retry.c",
+        "file": "src/core/retry.c",
+        "order": 5,
+        "page": "agentc-005_retry.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/retry.c",
         "stage": 1,
         "category": "保障",
@@ -2408,18 +3094,19 @@
         ],
         "code": 39,
         "includes": [
-          "002_agentc.h"
+          "include/agentc.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           37,
           14
         ]
       },
       {
-        "file": "006_actor.h",
+        "file": "include/actor.h",
+        "order": 6,
+        "page": "agentc-006_actor.h.html",
+        "dependencies": [],
         "original": "include/actor.h",
         "stage": 2,
         "category": "闭环",
@@ -2446,7 +3133,7 @@
         ],
         "code": 150,
         "includes": [
-          "002_agentc.h"
+          "include/agentc.h"
         ],
         "external": [],
         "lines": [
@@ -2456,7 +3143,10 @@
         ]
       },
       {
-        "file": "007_message.h",
+        "file": "include/message.h",
+        "order": 7,
+        "page": "agentc-007_message.h.html",
+        "dependencies": [],
         "original": "include/message.h",
         "stage": 2,
         "category": "闭环",
@@ -2483,7 +3173,7 @@
         ],
         "code": 122,
         "includes": [
-          "006_actor.h"
+          "include/actor.h"
         ],
         "external": [],
         "lines": [
@@ -2493,7 +3183,10 @@
         ]
       },
       {
-        "file": "008_hook.h",
+        "file": "include/hook.h",
+        "order": 8,
+        "page": "agentc-008_hook.h.html",
+        "dependencies": [],
         "original": "include/hook.h",
         "stage": 2,
         "category": "闭环",
@@ -2520,7 +3213,7 @@
         ],
         "code": 40,
         "includes": [
-          "007_message.h"
+          "include/message.h"
         ],
         "external": [],
         "lines": [
@@ -2530,7 +3223,12 @@
         ]
       },
       {
-        "file": "009_trust.h",
+        "file": "include/trust.h",
+        "order": 9,
+        "page": "agentc-009_trust.h.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "include/trust.h",
         "stage": 2,
         "category": "闭环",
@@ -2557,12 +3255,10 @@
         ],
         "code": 142,
         "includes": [
-          "002_agentc.h",
-          "006_actor.h"
+          "include/agentc.h",
+          "include/actor.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           56,
           93,
@@ -2570,7 +3266,10 @@
         ]
       },
       {
-        "file": "010_decide.h",
+        "file": "include/decide.h",
+        "order": 10,
+        "page": "agentc-010_decide.h.html",
+        "dependencies": [],
         "original": "include/decide.h",
         "stage": 2,
         "category": "闭环",
@@ -2597,8 +3296,8 @@
         ],
         "code": 65,
         "includes": [
-          "002_agentc.h",
-          "007_message.h"
+          "include/agentc.h",
+          "include/message.h"
         ],
         "external": [],
         "lines": [
@@ -2608,7 +3307,10 @@
         ]
       },
       {
-        "file": "011_agent.h",
+        "file": "include/agent.h",
+        "order": 11,
+        "page": "agentc-011_agent.h.html",
+        "dependencies": [],
         "original": "include/agent.h",
         "stage": 2,
         "category": "闭环",
@@ -2635,13 +3337,13 @@
         ],
         "code": 474,
         "includes": [
-          "002_agentc.h",
-          "003_wire.h",
-          "006_actor.h",
-          "007_message.h",
-          "008_hook.h",
-          "009_trust.h",
-          "010_decide.h"
+          "include/agentc.h",
+          "include/wire.h",
+          "include/actor.h",
+          "include/message.h",
+          "include/hook.h",
+          "include/trust.h",
+          "include/decide.h"
         ],
         "external": [],
         "lines": [
@@ -2653,7 +3355,12 @@
         ]
       },
       {
-        "file": "012_messages.c",
+        "file": "src/core/messages.c",
+        "order": 12,
+        "page": "agentc-012_messages.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/messages.c",
         "stage": 3,
         "category": "闭环",
@@ -2665,11 +3372,9 @@
         ],
         "code": 137,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           115,
           121,
@@ -2677,7 +3382,10 @@
         ]
       },
       {
-        "file": "013_compact.c",
+        "file": "src/core/compact.c",
+        "order": 13,
+        "page": "agentc-013_compact.c.html",
+        "dependencies": [],
         "original": "src/core/compact.c",
         "stage": 3,
         "category": "保障",
@@ -2687,7 +3395,7 @@
         ],
         "code": 68,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
         "external": [],
         "lines": [
@@ -2696,7 +3404,10 @@
         ]
       },
       {
-        "file": "014_session.h",
+        "file": "include/session.h",
+        "order": 14,
+        "page": "agentc-014_session.h.html",
+        "dependencies": [],
         "original": "include/session.h",
         "stage": 3,
         "category": "闭环",
@@ -2712,8 +3423,8 @@
         ],
         "code": 50,
         "includes": [
-          "002_agentc.h",
-          "011_agent.h"
+          "include/agentc.h",
+          "include/agent.h"
         ],
         "external": [],
         "lines": [
@@ -2722,7 +3433,12 @@
         ]
       },
       {
-        "file": "015_session.c",
+        "file": "src/core/session.c",
+        "order": 15,
+        "page": "agentc-015_session.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/session.c",
         "stage": 3,
         "category": "保障",
@@ -2732,12 +3448,10 @@
         ],
         "code": 1181,
         "includes": [
-          "002_agentc.h",
-          "014_session.h"
+          "include/agentc.h",
+          "include/session.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           680,
           894,
@@ -2745,7 +3459,12 @@
         ]
       },
       {
-        "file": "016_provider.h",
+        "file": "src/prov/provider.h",
+        "order": 16,
+        "page": "agentc-016_provider.h.html",
+        "dependencies": [
+          "include/discover.h"
+        ],
         "original": "src/prov/provider.h",
         "stage": 3,
         "category": "闭环",
@@ -2767,11 +3486,9 @@
         ],
         "code": 58,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
-        "external": [
-          "discover.h"
-        ],
+        "external": [],
         "lines": [
           95,
           99,
@@ -2779,7 +3496,10 @@
         ]
       },
       {
-        "file": "017_openai.c",
+        "file": "src/prov/openai.c",
+        "order": 17,
+        "page": "agentc-017_openai.c.html",
+        "dependencies": [],
         "original": "src/prov/openai.c",
         "stage": 3,
         "category": "延伸",
@@ -2787,8 +3507,8 @@
         "topics": [],
         "code": 463,
         "includes": [
-          "011_agent.h",
-          "016_provider.h"
+          "include/agent.h",
+          "src/prov/provider.h"
         ],
         "external": [],
         "lines": [
@@ -2798,7 +3518,12 @@
         ]
       },
       {
-        "file": "018_transport_http.c",
+        "file": "src/core/transport_http.c",
+        "order": 18,
+        "page": "agentc-018_transport_http.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/transport_http.c",
         "stage": 3,
         "category": "闭环",
@@ -2808,12 +3533,10 @@
         ],
         "code": 279,
         "includes": [
-          "011_agent.h",
-          "003_wire.h"
+          "include/agent.h",
+          "include/wire.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           256,
           267,
@@ -2821,7 +3544,10 @@
         ]
       },
       {
-        "file": "019_events.h",
+        "file": "src/core/events.h",
+        "order": 19,
+        "page": "agentc-019_events.h.html",
+        "dependencies": [],
         "original": "src/core/events.h",
         "stage": 4,
         "category": "闭环",
@@ -2842,7 +3568,7 @@
         ],
         "code": 16,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
         "external": [],
         "lines": [
@@ -2851,7 +3577,10 @@
         ]
       },
       {
-        "file": "020_events.c",
+        "file": "src/core/events.c",
+        "order": 20,
+        "page": "agentc-020_events.c.html",
+        "dependencies": [],
         "original": "src/core/events.c",
         "stage": 4,
         "category": "保障",
@@ -2861,7 +3590,7 @@
         ],
         "code": 158,
         "includes": [
-          "019_events.h"
+          "src/core/events.h"
         ],
         "external": [],
         "lines": [
@@ -2870,31 +3599,36 @@
         ]
       },
       {
-        "file": "021_policy.h",
+        "file": "src/core/policy.h",
+        "order": 21,
+        "page": "agentc-021_policy.h.html",
+        "dependencies": [
+          "include/config.h"
+        ],
         "original": "src/core/policy.h",
         "stage": 4,
         "category": "闭环",
         "core": true,
         "topics": [
-          3,
-          6,
-          10,
-          11
+          6
         ],
         "code": 13,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
-        "external": [
-          "config.h"
-        ],
+        "external": [],
         "lines": [
           22,
           30
         ]
       },
       {
-        "file": "022_policy.c",
+        "file": "src/core/policy.c",
+        "order": 22,
+        "page": "agentc-022_policy.c.html",
+        "dependencies": [
+          "include/ext.h"
+        ],
         "original": "src/core/policy.c",
         "stage": 4,
         "category": "闭环",
@@ -2904,12 +3638,10 @@
         ],
         "code": 142,
         "includes": [
-          "011_agent.h",
-          "021_policy.h"
+          "include/agent.h",
+          "src/core/policy.h"
         ],
-        "external": [
-          "ext.h"
-        ],
+        "external": [],
         "lines": [
           100,
           128,
@@ -2917,7 +3649,14 @@
         ]
       },
       {
-        "file": "023_trust.c",
+        "file": "src/core/trust.c",
+        "order": 23,
+        "page": "agentc-023_trust.c.html",
+        "dependencies": [
+          "src/base/glob.h",
+          "include/config.h",
+          "include/plat.h"
+        ],
         "original": "src/core/trust.c",
         "stage": 4,
         "category": "闭环",
@@ -2927,15 +3666,11 @@
         ],
         "code": 1435,
         "includes": [
-          "011_agent.h",
-          "001_limits.h",
-          "019_events.h"
+          "include/agent.h",
+          "src/base/limits.h",
+          "src/core/events.h"
         ],
-        "external": [
-          "base/glob.h",
-          "config.h",
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           96,
           335,
@@ -2944,7 +3679,13 @@
         ]
       },
       {
-        "file": "024_approval.c",
+        "file": "src/core/approval.c",
+        "order": 24,
+        "page": "agentc-024_approval.c.html",
+        "dependencies": [
+          "include/ext.h",
+          "include/plat.h"
+        ],
         "original": "src/core/approval.c",
         "stage": 4,
         "category": "闭环",
@@ -2954,14 +3695,11 @@
         ],
         "code": 545,
         "includes": [
-          "011_agent.h",
-          "001_limits.h",
-          "019_events.h"
+          "include/agent.h",
+          "src/base/limits.h",
+          "src/core/events.h"
         ],
-        "external": [
-          "ext.h",
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           330,
           476,
@@ -2969,7 +3707,10 @@
         ]
       },
       {
-        "file": "025_jobs.h",
+        "file": "src/core/tools/jobs.h",
+        "order": 25,
+        "page": "agentc-025_jobs.h.html",
+        "dependencies": [],
         "original": "src/core/tools/jobs.h",
         "stage": 4,
         "category": "闭环",
@@ -2990,7 +3731,7 @@
         ],
         "code": 36,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
         "external": [],
         "lines": [
@@ -3000,7 +3741,12 @@
         ]
       },
       {
-        "file": "026_jobs.c",
+        "file": "src/core/tools/jobs.c",
+        "order": 26,
+        "page": "agentc-026_jobs.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/tools/jobs.c",
         "stage": 4,
         "category": "闭环",
@@ -3010,12 +3756,10 @@
         ],
         "code": 567,
         "includes": [
-          "025_jobs.h",
-          "001_limits.h"
+          "src/core/tools/jobs.h",
+          "src/base/limits.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           655,
           508,
@@ -3024,7 +3768,10 @@
         ]
       },
       {
-        "file": "027_actor_int.h",
+        "file": "src/core/actor_int.h",
+        "order": 27,
+        "page": "agentc-027_actor_int.h.html",
+        "dependencies": [],
         "original": "src/core/actor_int.h",
         "stage": 5,
         "category": "闭环",
@@ -3043,8 +3790,8 @@
         ],
         "code": 18,
         "includes": [
-          "006_actor.h",
-          "007_message.h"
+          "include/actor.h",
+          "include/message.h"
         ],
         "external": [],
         "lines": [
@@ -3054,7 +3801,10 @@
         ]
       },
       {
-        "file": "028_agent_int.h",
+        "file": "src/core/agent_int.h",
+        "order": 28,
+        "page": "agentc-028_agent_int.h.html",
+        "dependencies": [],
         "original": "src/core/agent_int.h",
         "stage": 5,
         "category": "闭环",
@@ -3077,7 +3827,7 @@
         ],
         "code": 18,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
         "external": [],
         "lines": [
@@ -3087,7 +3837,12 @@
         ]
       },
       {
-        "file": "029_signal.c",
+        "file": "src/core/signal.c",
+        "order": 29,
+        "page": "agentc-029_signal.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/signal.c",
         "stage": 5,
         "category": "延伸",
@@ -3095,15 +3850,13 @@
         "topics": [],
         "code": 515,
         "includes": [
-          "007_message.h",
-          "008_hook.h",
-          "001_limits.h",
-          "027_actor_int.h",
-          "003_wire.h"
+          "include/message.h",
+          "include/hook.h",
+          "src/base/limits.h",
+          "src/core/actor_int.h",
+          "include/wire.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           339,
           401,
@@ -3111,7 +3864,10 @@
         ]
       },
       {
-        "file": "030_queue.c",
+        "file": "src/core/queue.c",
+        "order": 30,
+        "page": "agentc-030_queue.c.html",
+        "dependencies": [],
         "original": "src/core/queue.c",
         "stage": 5,
         "category": "延伸",
@@ -3119,10 +3875,10 @@
         "topics": [],
         "code": 346,
         "includes": [
-          "007_message.h",
-          "001_limits.h",
-          "027_actor_int.h",
-          "019_events.h"
+          "include/message.h",
+          "src/base/limits.h",
+          "src/core/actor_int.h",
+          "src/core/events.h"
         ],
         "external": [],
         "lines": [
@@ -3132,7 +3888,12 @@
         ]
       },
       {
-        "file": "031_actor.c",
+        "file": "src/core/actor.c",
+        "order": 31,
+        "page": "agentc-031_actor.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/actor.c",
         "stage": 5,
         "category": "延伸",
@@ -3140,15 +3901,13 @@
         "topics": [],
         "code": 493,
         "includes": [
-          "027_actor_int.h",
-          "028_agent_int.h",
-          "008_hook.h",
-          "001_limits.h",
-          "019_events.h"
+          "src/core/actor_int.h",
+          "src/core/agent_int.h",
+          "include/hook.h",
+          "src/base/limits.h",
+          "src/core/events.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           269,
           307,
@@ -3157,7 +3916,12 @@
         ]
       },
       {
-        "file": "032_runtime.c",
+        "file": "src/core/runtime.c",
+        "order": 32,
+        "page": "agentc-032_runtime.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/runtime.c",
         "stage": 5,
         "category": "延伸",
@@ -3165,13 +3929,11 @@
         "topics": [],
         "code": 131,
         "includes": [
-          "011_agent.h",
-          "001_limits.h",
-          "027_actor_int.h"
+          "include/agent.h",
+          "src/base/limits.h",
+          "src/core/actor_int.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           28,
           97,
@@ -3179,7 +3941,13 @@
         ]
       },
       {
-        "file": "033_hook.c",
+        "file": "src/core/hook.c",
+        "order": 33,
+        "page": "agentc-033_hook.c.html",
+        "dependencies": [
+          "include/ext.h",
+          "include/plat.h"
+        ],
         "original": "src/core/hook.c",
         "stage": 6,
         "category": "保障",
@@ -3189,16 +3957,13 @@
         ],
         "code": 444,
         "includes": [
-          "008_hook.h",
-          "028_agent_int.h",
-          "001_limits.h",
-          "019_events.h",
-          "003_wire.h"
+          "include/hook.h",
+          "src/core/agent_int.h",
+          "src/base/limits.h",
+          "src/core/events.h",
+          "include/wire.h"
         ],
-        "external": [
-          "ext.h",
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           69,
           91,
@@ -3206,7 +3971,13 @@
         ]
       },
       {
-        "file": "034_decide.c",
+        "file": "src/core/decide.c",
+        "order": 34,
+        "page": "agentc-034_decide.c.html",
+        "dependencies": [
+          "include/config.h",
+          "include/ext.h"
+        ],
         "original": "src/core/decide.c",
         "stage": 6,
         "category": "延伸",
@@ -3214,14 +3985,11 @@
         "topics": [],
         "code": 700,
         "includes": [
-          "011_agent.h",
-          "001_limits.h",
-          "019_events.h"
+          "include/agent.h",
+          "src/base/limits.h",
+          "src/core/events.h"
         ],
-        "external": [
-          "config.h",
-          "ext.h"
-        ],
+        "external": [],
         "lines": [
           35,
           228,
@@ -3229,7 +3997,14 @@
         ]
       },
       {
-        "file": "035_agent_spawn.c",
+        "file": "src/core/agent_spawn.c",
+        "order": 35,
+        "page": "agentc-035_agent_spawn.c.html",
+        "dependencies": [
+          "include/config.h",
+          "src/core/tools/args.h",
+          "include/plat.h"
+        ],
         "original": "src/core/agent_spawn.c",
         "stage": 6,
         "category": "延伸",
@@ -3237,21 +4012,26 @@
         "topics": [],
         "code": 209,
         "includes": [
-          "011_agent.h",
-          "028_agent_int.h",
-          "001_limits.h"
+          "include/agent.h",
+          "src/core/agent_int.h",
+          "src/base/limits.h"
         ],
-        "external": [
-          "config.h",
-          "core/tools/args.h",
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           31
         ]
       },
       {
-        "file": "036_agent.c",
+        "file": "src/core/agent.c",
+        "order": 36,
+        "page": "agentc-036_agent.c.html",
+        "dependencies": [
+          "include/config.h",
+          "include/ext.h",
+          "include/oauth.h",
+          "include/plat.h",
+          "include/status.h"
+        ],
         "original": "src/core/agent.c",
         "stage": 7,
         "category": "闭环",
@@ -3270,21 +4050,15 @@
         ],
         "code": 3308,
         "includes": [
-          "011_agent.h",
-          "028_agent_int.h",
-          "001_limits.h",
-          "027_actor_int.h",
-          "019_events.h",
-          "025_jobs.h",
-          "016_provider.h"
+          "include/agent.h",
+          "src/core/agent_int.h",
+          "src/base/limits.h",
+          "src/core/actor_int.h",
+          "src/core/events.h",
+          "src/core/tools/jobs.h",
+          "src/prov/provider.h"
         ],
-        "external": [
-          "config.h",
-          "ext.h",
-          "oauth.h",
-          "plat.h",
-          "status.h"
-        ],
+        "external": [],
         "lines": [
           3296,
           3314,
@@ -3297,7 +4071,12 @@
         ]
       },
       {
-        "file": "037_agentc_sdk.h",
+        "file": "include/agentc_sdk.h",
+        "order": 37,
+        "page": "agentc-037_agentc_sdk.h.html",
+        "dependencies": [
+          "include/config.h"
+        ],
         "original": "include/agentc_sdk.h",
         "stage": 7,
         "category": "闭环",
@@ -3311,13 +4090,11 @@
         ],
         "code": 88,
         "includes": [
-          "002_agentc.h",
-          "011_agent.h",
-          "014_session.h"
+          "include/agentc.h",
+          "include/agent.h",
+          "include/session.h"
         ],
-        "external": [
-          "config.h"
-        ],
+        "external": [],
         "lines": [
           172,
           173,
@@ -3325,7 +4102,23 @@
         ]
       },
       {
-        "file": "038_sdk.c",
+        "file": "src/sdk/sdk.c",
+        "order": 38,
+        "page": "agentc-038_sdk.c.html",
+        "dependencies": [
+          "src/app/mode.h",
+          "src/app/policy.h",
+          "src/app/project.h",
+          "src/app/setup.h",
+          "src/core/prompt.h",
+          "src/core/prompts.h",
+          "include/ext.h",
+          "include/mcp.h",
+          "include/net.h",
+          "include/plat.h",
+          "include/settings.h",
+          "include/status.h"
+        ],
         "original": "src/sdk/sdk.c",
         "stage": 7,
         "category": "闭环",
@@ -3337,26 +4130,13 @@
         ],
         "code": 430,
         "includes": [
-          "037_agentc_sdk.h",
-          "021_policy.h",
-          "019_events.h",
-          "010_decide.h",
-          "016_provider.h",
-          "003_wire.h"
+          "include/agentc_sdk.h",
+          "src/core/events.h",
+          "include/decide.h",
+          "src/prov/provider.h",
+          "include/wire.h"
         ],
-        "external": [
-          "app/mode.h",
-          "app/project.h",
-          "app/setup.h",
-          "core/prompt.h",
-          "core/prompts.h",
-          "ext.h",
-          "mcp.h",
-          "net.h",
-          "plat.h",
-          "settings.h",
-          "status.h"
-        ],
+        "external": [],
         "lines": [
           436,
           453,
@@ -3365,7 +4145,12 @@
         ]
       },
       {
-        "file": "039_compact_test.c",
+        "file": "tests/compact_test.c",
+        "order": 39,
+        "page": "agentc-039_compact_test.c.html",
+        "dependencies": [
+          "include/ext.h"
+        ],
         "original": "tests/compact_test.c",
         "stage": 8,
         "category": "验证",
@@ -3375,19 +4160,25 @@
         ],
         "code": 701,
         "includes": [
-          "011_agent.h",
-          "014_session.h"
+          "include/agent.h",
+          "include/session.h"
         ],
-        "external": [
-          "ext.h"
-        ],
+        "external": [],
         "lines": [
           258,
           317
         ]
       },
       {
-        "file": "040_trust_test.c",
+        "file": "tests/trust_test.c",
+        "order": 40,
+        "page": "agentc-040_trust_test.c.html",
+        "dependencies": [
+          "include/config.h",
+          "include/plat.h",
+          "include/ext.h",
+          "src/app/project.h"
+        ],
         "original": "tests/trust_test.c",
         "stage": 8,
         "category": "验证",
@@ -3397,14 +4188,9 @@
         ],
         "code": 1043,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
-        "external": [
-          "config.h",
-          "plat.h",
-          "ext.h",
-          "app/project.h"
-        ],
+        "external": [],
         "lines": [
           180,
           387,
@@ -3412,7 +4198,13 @@
         ]
       },
       {
-        "file": "041_budget_test.c",
+        "file": "tests/budget_test.c",
+        "order": 41,
+        "page": "agentc-041_budget_test.c.html",
+        "dependencies": [
+          "include/config.h",
+          "include/plat.h"
+        ],
         "original": "tests/budget_test.c",
         "stage": 8,
         "category": "验证",
@@ -3422,16 +4214,13 @@
         ],
         "code": 258,
         "includes": [
-          "011_agent.h",
-          "028_agent_int.h",
-          "019_events.h",
-          "008_hook.h",
-          "014_session.h"
+          "include/agent.h",
+          "src/core/agent_int.h",
+          "src/core/events.h",
+          "include/hook.h",
+          "include/session.h"
         ],
-        "external": [
-          "config.h",
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           182,
           223,
@@ -3439,7 +4228,18 @@
         ]
       },
       {
-        "file": "042_agent_loop_test.c",
+        "file": "tests/agent_loop_test.c",
+        "order": 42,
+        "page": "agentc-042_agent_loop_test.c.html",
+        "dependencies": [
+          "src/app/mode.h",
+          "src/app/setup.h",
+          "include/discover.h",
+          "include/ext.h",
+          "src/ext/registry_int.h",
+          "src/net/net_internal.h",
+          "include/plat.h"
+        ],
         "original": "tests/agent_loop_test.c",
         "stage": 8,
         "category": "验证",
@@ -3450,25 +4250,20 @@
         ],
         "code": 3776,
         "includes": [
-          "011_agent.h",
-          "016_provider.h"
+          "include/agent.h",
+          "src/prov/provider.h"
         ],
-        "external": [
-          "app/mode.h",
-          "app/setup.h",
-          "discover.h",
-          "ext.h",
-          "ext/registry_int.h",
-          "net/net_internal.h",
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           451,
           500
         ]
       },
       {
-        "file": "043_sdk_test.c",
+        "file": "tests/sdk_test.c",
+        "order": 43,
+        "page": "agentc-043_sdk_test.c.html",
+        "dependencies": [],
         "original": "tests/sdk_test.c",
         "stage": 8,
         "category": "验证",
@@ -3479,7 +4274,7 @@
         ],
         "code": 282,
         "includes": [
-          "037_agentc_sdk.h"
+          "include/agentc_sdk.h"
         ],
         "external": [],
         "lines": [
@@ -3488,7 +4283,15 @@
         ]
       },
       {
-        "file": "044_prompt.c",
+        "file": "src/core/prompt.c",
+        "order": 44,
+        "page": "agentc-044_prompt.c.html",
+        "dependencies": [
+          "include/plat.h",
+          "include/config.h",
+          "include/ext.h",
+          "src/core/prompt.h"
+        ],
         "original": "src/core/prompt.c",
         "stage": 9,
         "category": "闭环",
@@ -3498,14 +4301,9 @@
         ],
         "code": 193,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
-        "external": [
-          "plat.h",
-          "config.h",
-          "ext.h",
-          "core/prompt.h"
-        ],
+        "external": [],
         "lines": [
           80,
           122,
@@ -3513,7 +4311,12 @@
         ]
       },
       {
-        "file": "045_args.c",
+        "file": "src/core/tools/args.c",
+        "order": 45,
+        "page": "agentc-045_args.c.html",
+        "dependencies": [
+          "src/core/tools/args.h"
+        ],
         "original": "src/core/tools/args.c",
         "stage": 9,
         "category": "闭环",
@@ -3523,11 +4326,9 @@
         ],
         "code": 51,
         "includes": [
-          "001_limits.h"
+          "src/base/limits.h"
         ],
-        "external": [
-          "core/tools/args.h"
-        ],
+        "external": [],
         "lines": [
           11,
           40,
@@ -3535,7 +4336,12 @@
         ]
       },
       {
-        "file": "046_write.c",
+        "file": "src/core/tools/write.c",
+        "order": 46,
+        "page": "agentc-046_write.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/tools/write.c",
         "stage": 9,
         "category": "闭环",
@@ -3545,11 +4351,9 @@
         ],
         "code": 81,
         "includes": [
-          "011_agent.h"
+          "include/agent.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           25,
           42,
@@ -3558,7 +4362,17 @@
         ]
       },
       {
-        "file": "047_registry.c",
+        "file": "src/core/tools/registry.c",
+        "order": 47,
+        "page": "agentc-047_registry.c.html",
+        "dependencies": [
+          "include/config.h",
+          "include/plat.h",
+          "include/ext.h",
+          "src/core/tools/args.h",
+          "src/core/tools/engine.h",
+          "src/ext/registry_int.h"
+        ],
         "original": "src/core/tools/registry.c",
         "stage": 9,
         "category": "闭环",
@@ -3571,18 +4385,11 @@
         ],
         "code": 616,
         "includes": [
-          "011_agent.h",
-          "001_limits.h",
-          "028_agent_int.h"
+          "include/agent.h",
+          "src/base/limits.h",
+          "src/core/agent_int.h"
         ],
-        "external": [
-          "config.h",
-          "plat.h",
-          "ext.h",
-          "core/tools/args.h",
-          "core/tools/engine.h",
-          "ext/registry_int.h"
-        ],
+        "external": [],
         "lines": [
           623,
           181,
@@ -3591,7 +4398,13 @@
         ]
       },
       {
-        "file": "048_tools_test.c",
+        "file": "tests/tools_test.c",
+        "order": 48,
+        "page": "agentc-048_tools_test.c.html",
+        "dependencies": [
+          "include/config.h",
+          "include/plat.h"
+        ],
         "original": "tests/tools_test.c",
         "stage": 9,
         "category": "验证",
@@ -3601,13 +4414,10 @@
         ],
         "code": 579,
         "includes": [
-          "011_agent.h",
-          "025_jobs.h"
+          "include/agent.h",
+          "src/core/tools/jobs.h"
         ],
-        "external": [
-          "config.h",
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           28,
           184,
@@ -3616,7 +4426,10 @@
         ]
       },
       {
-        "file": "049_anthropic.c",
+        "file": "src/prov/anthropic.c",
+        "order": 49,
+        "page": "agentc-049_anthropic.c.html",
+        "dependencies": [],
         "original": "src/prov/anthropic.c",
         "stage": 10,
         "category": "闭环",
@@ -3629,8 +4442,8 @@
         ],
         "code": 473,
         "includes": [
-          "011_agent.h",
-          "016_provider.h"
+          "include/agent.h",
+          "src/prov/provider.h"
         ],
         "external": [],
         "lines": [
@@ -3642,7 +4455,14 @@
         ]
       },
       {
-        "file": "050_session_test.c",
+        "file": "tests/session_test.c",
+        "order": 50,
+        "page": "agentc-050_session_test.c.html",
+        "dependencies": [
+          "include/plat.h",
+          "include/config.h",
+          "src/core/runsession.h"
+        ],
         "original": "tests/session_test.c",
         "stage": 10,
         "category": "验证",
@@ -3652,16 +4472,12 @@
         ],
         "code": 823,
         "includes": [
-          "011_agent.h",
-          "014_session.h",
-          "007_message.h",
-          "019_events.h"
+          "include/agent.h",
+          "include/session.h",
+          "include/message.h",
+          "src/core/events.h"
         ],
-        "external": [
-          "plat.h",
-          "config.h",
-          "core/runsession.h"
-        ],
+        "external": [],
         "lines": [
           250,
           288,
@@ -3670,7 +4486,12 @@
         ]
       },
       {
-        "file": "051_read.c",
+        "file": "src/core/tools/read.c",
+        "order": 51,
+        "page": "agentc-051_read.c.html",
+        "dependencies": [
+          "include/plat.h"
+        ],
         "original": "src/core/tools/read.c",
         "stage": 10,
         "category": "闭环",
@@ -3680,19 +4501,20 @@
         ],
         "code": 112,
         "includes": [
-          "011_agent.h",
-          "001_limits.h"
+          "include/agent.h",
+          "src/base/limits.h"
         ],
-        "external": [
-          "plat.h"
-        ],
+        "external": [],
         "lines": [
           31,
           59
         ]
       },
       {
-        "file": "052_embed.c",
+        "file": "examples/embed.c",
+        "order": 52,
+        "page": "agentc-052_embed.c.html",
+        "dependencies": [],
         "original": "examples/embed.c",
         "stage": 10,
         "category": "延伸",
@@ -3700,13 +4522,1973 @@
         "topics": [],
         "code": 59,
         "includes": [
-          "037_agentc_sdk.h"
+          "include/agentc_sdk.h"
         ],
         "external": [],
         "lines": [
           22,
           46,
           60
+        ]
+      }
+    ]
+  },
+  "mimiclaw": {
+    "generated": [],
+    "attachments": [
+      {
+        "file": "test/host/shim/esp_err.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "experiments/memory-evidence/profile_bench.inc",
+        "references": [],
+        "external": [
+          "esp_timer.h"
+        ]
+      },
+      {
+        "file": "experiments/memory-mechanism/selector.inc",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "main/experiment_probe.h",
+        "references": [],
+        "external": [
+          "esp_err.h",
+          "sdkconfig.h"
+        ]
+      },
+      {
+        "file": "main/tools/tool_files.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/tools/tool_memory.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/tools/gpio_policy.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "main/tools/tool_gpio.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/tools/tool_plan.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/tools/tool_web_search.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/tools/tool_get_time.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/tools/tool_cron.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/tools/data/dataproc_tools.h",
+        "references": [
+          "main/tools/tool_registry.h"
+        ],
+        "external": []
+      },
+      {
+        "file": "main/tools/tool_lua.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/skills/skill_loader.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/agent/context_builder.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/proxy/http_proxy.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/gateway/ws_server.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/gateway/activity.h",
+        "references": [
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_http_server.h"
+        ]
+      },
+      {
+        "file": "main/channels/telegram/telegram_bot.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/cron/cron_service.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/wifi/wifi_manager.h",
+        "references": [],
+        "external": [
+          "esp_err.h",
+          "esp_event.h",
+          "freertos/FreeRTOS.h",
+          "freertos/event_groups.h"
+        ]
+      },
+      {
+        "file": "main/channels/feishu/feishu_bot.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/cli/serial_cli.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "main/heartbeat/heartbeat.h",
+        "references": [],
+        "external": [
+          "esp_err.h",
+          "esp_bit_defs.h"
+        ]
+      },
+      {
+        "file": "main/onboard/wifi_onboard.h",
+        "references": [],
+        "external": [
+          "esp_err.h"
+        ]
+      },
+      {
+        "file": "test/host/shim/mimi_config.h",
+        "references": [],
+        "external": []
+      },
+      {
+        "file": "test/host/shim/esp_log.h",
+        "references": [],
+        "external": []
+      }
+    ],
+    "topics": [
+      {
+        "id": 1,
+        "title": "保存消息和调用身份",
+        "pins": [
+          [
+            2,
+            16
+          ],
+          [
+            11,
+            62
+          ],
+          [
+            11,
+            70
+          ],
+          [
+            27,
+            185
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "title": "描述可用工具",
+        "pins": [
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            22,
+            196
+          ],
+          [
+            22,
+            210
+          ],
+          [
+            27,
+            459
+          ]
+        ]
+      },
+      {
+        "id": 3,
+        "title": "接收任务并构造上下文",
+        "pins": [
+          [
+            28,
+            281
+          ],
+          [
+            3,
+            25
+          ],
+          [
+            27,
+            389
+          ],
+          [
+            27,
+            406
+          ],
+          [
+            27,
+            412
+          ],
+          [
+            27,
+            419
+          ],
+          [
+            24,
+            360
+          ],
+          [
+            24,
+            377
+          ],
+          [
+            23,
+            105
+          ]
+        ]
+      },
+      {
+        "id": 4,
+        "title": "把请求交给模型",
+        "pins": [
+          [
+            27,
+            462
+          ],
+          [
+            25,
+            1147
+          ],
+          [
+            25,
+            817
+          ],
+          [
+            25,
+            576
+          ],
+          [
+            25,
+            384
+          ]
+        ]
+      },
+      {
+        "id": 5,
+        "title": "组装模型响应",
+        "pins": [
+          [
+            25,
+            118
+          ],
+          [
+            25,
+            926
+          ],
+          [
+            25,
+            965
+          ],
+          [
+            25,
+            1044
+          ],
+          [
+            27,
+            168
+          ]
+        ]
+      },
+      {
+        "id": 6,
+        "title": "决定是否放行",
+        "pins": [
+          [
+            22,
+            513
+          ],
+          [
+            22,
+            523
+          ],
+          [
+            17,
+            42
+          ],
+          [
+            19,
+            50
+          ],
+          [
+            20,
+            21
+          ]
+        ]
+      },
+      {
+        "id": 7,
+        "title": "执行一次真实写入",
+        "pins": [
+          [
+            27,
+            176
+          ],
+          [
+            22,
+            548
+          ],
+          [
+            17,
+            127
+          ],
+          [
+            17,
+            151
+          ],
+          [
+            17,
+            19
+          ],
+          [
+            17,
+            162
+          ]
+        ]
+      },
+      {
+        "id": 8,
+        "title": "回填结果并再次请求",
+        "pins": [
+          [
+            27,
+            547
+          ],
+          [
+            27,
+            151
+          ],
+          [
+            27,
+            185
+          ],
+          [
+            27,
+            555
+          ],
+          [
+            25,
+            716
+          ]
+        ]
+      },
+      {
+        "id": 9,
+        "title": "读回结果并判断是否达标",
+        "pins": [
+          [
+            17,
+            57
+          ],
+          [
+            17,
+            109
+          ],
+          [
+            21,
+            47
+          ],
+          [
+            21,
+            143
+          ],
+          [
+            22,
+            550
+          ]
+        ]
+      },
+      {
+        "id": 10,
+        "title": "结束任务或交还控制权",
+        "pins": [
+          [
+            27,
+            497
+          ],
+          [
+            27,
+            519
+          ],
+          [
+            27,
+            566
+          ],
+          [
+            27,
+            590
+          ],
+          [
+            31,
+            65
+          ],
+          [
+            31,
+            84
+          ]
+        ]
+      },
+      {
+        "id": 11,
+        "title": "拒绝、取消和暂停",
+        "pins": [
+          [
+            27,
+            168
+          ],
+          [
+            22,
+            523
+          ],
+          [
+            27,
+            590
+          ],
+          [
+            29,
+            503
+          ],
+          [
+            30,
+            263
+          ]
+        ]
+      },
+      {
+        "id": 12,
+        "title": "失败、重试和上限",
+        "pins": [
+          [
+            1,
+            88
+          ],
+          [
+            1,
+            112
+          ],
+          [
+            27,
+            432
+          ],
+          [
+            27,
+            435
+          ],
+          [
+            27,
+            470
+          ],
+          [
+            27,
+            529
+          ]
+        ]
+      },
+      {
+        "id": 13,
+        "title": "压缩模型可见的历史",
+        "pins": [
+          [
+            27,
+            206
+          ],
+          [
+            27,
+            556
+          ],
+          [
+            24,
+            368
+          ],
+          [
+            24,
+            386
+          ],
+          [
+            24,
+            394
+          ],
+          [
+            13,
+            734
+          ],
+          [
+            15,
+            215
+          ]
+        ]
+      },
+      {
+        "id": 14,
+        "title": "观察执行与恢复会话",
+        "pins": [
+          [
+            31,
+            103
+          ],
+          [
+            31,
+            192
+          ],
+          [
+            27,
+            572
+          ],
+          [
+            6,
+            46
+          ],
+          [
+            6,
+            167
+          ],
+          [
+            16,
+            55
+          ],
+          [
+            18,
+            93
+          ],
+          [
+            8,
+            84
+          ]
+        ]
+      },
+      {
+        "id": 15,
+        "title": "检验一次完整往返",
+        "pins": [
+          [
+            38,
+            62
+          ],
+          [
+            38,
+            87
+          ],
+          [
+            39,
+            60
+          ],
+          [
+            39,
+            111
+          ]
+        ]
+      },
+      {
+        "id": 16,
+        "title": "独立检查磁盘内容",
+        "pins": [
+          [
+            33,
+            30
+          ],
+          [
+            32,
+            14
+          ],
+          [
+            17,
+            159
+          ]
+        ]
+      },
+      {
+        "id": 17,
+        "title": "检验停止与出错分支",
+        "pins": [
+          [
+            39,
+            89
+          ],
+          [
+            39,
+            103
+          ],
+          [
+            39,
+            111
+          ],
+          [
+            34,
+            31
+          ]
+        ]
+      },
+      {
+        "id": 18,
+        "title": "检验长任务边界",
+        "pins": [
+          [
+            32,
+            75
+          ],
+          [
+            35,
+            756
+          ],
+          [
+            36,
+            31
+          ],
+          [
+            37,
+            32
+          ],
+          [
+            38,
+            75
+          ]
+        ]
+      }
+    ],
+    "repo": "memovai/mimiclaw",
+    "commit": "4bb31227a5775667761d0f2aa867a01828f6d977",
+    "files": [
+      {
+        "file": "main/mimi_config.h",
+        "order": 1,
+        "page": "mimiclaw-001_mimi_config.h.html",
+        "dependencies": [],
+        "original": "main/mimi_config.h",
+        "stage": 1,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "code": 164,
+        "includes": [],
+        "external": [
+          "sdkconfig.h",
+          "mimi_secrets.h"
+        ],
+        "lines": [
+          81,
+          84,
+          88,
+          112,
+          113,
+          144,
+          157,
+          182
+        ]
+      },
+      {
+        "file": "main/bus/message_bus.h",
+        "order": 2,
+        "page": "mimiclaw-002_message_bus.h.html",
+        "dependencies": [],
+        "original": "main/bus/message_bus.h",
+        "stage": 1,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17
+        ],
+        "code": 20,
+        "includes": [],
+        "external": [
+          "esp_err.h",
+          "freertos/FreeRTOS.h",
+          "freertos/queue.h"
+        ],
+        "lines": [
+          16,
+          25,
+          31
+        ]
+      },
+      {
+        "file": "main/bus/message_bus.c",
+        "order": 3,
+        "page": "mimiclaw-003_message_bus.c.html",
+        "dependencies": [],
+        "original": "main/bus/message_bus.c",
+        "stage": 1,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3
+        ],
+        "code": 50,
+        "includes": [
+          "main/bus/message_bus.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h"
+        ],
+        "lines": [
+          13,
+          14,
+          25,
+          34,
+          43
+        ]
+      },
+      {
+        "file": "main/memory/utf8_boundary.h",
+        "order": 4,
+        "page": "mimiclaw-004_utf8_boundary.h.html",
+        "dependencies": [],
+        "original": "main/memory/utf8_boundary.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3,
+          13,
+          14
+        ],
+        "code": 11,
+        "includes": [],
+        "external": [],
+        "lines": [
+          6
+        ]
+      },
+      {
+        "file": "main/memory/session_mgr.h",
+        "order": 5,
+        "page": "mimiclaw-005_session_mgr.h.html",
+        "dependencies": [],
+        "original": "main/memory/session_mgr.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18
+        ],
+        "code": 11,
+        "includes": [],
+        "external": [
+          "esp_err.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          22,
+          34
+        ]
+      },
+      {
+        "file": "main/memory/session_mgr.c",
+        "order": 6,
+        "page": "mimiclaw-006_session_mgr.c.html",
+        "dependencies": [],
+        "original": "main/memory/session_mgr.c",
+        "stage": 2,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          14
+        ],
+        "code": 224,
+        "includes": [
+          "main/memory/session_mgr.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          46,
+          112,
+          167,
+          192
+        ]
+      },
+      {
+        "file": "main/memory/memory_store.h",
+        "order": 7,
+        "page": "mimiclaw-007_memory_store.h.html",
+        "dependencies": [],
+        "original": "main/memory/memory_store.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3,
+          10,
+          13,
+          14,
+          15,
+          16,
+          18
+        ],
+        "code": 9,
+        "includes": [],
+        "external": [
+          "esp_err.h"
+        ],
+        "lines": [
+          15,
+          32
+        ]
+      },
+      {
+        "file": "main/memory/memory_store.c",
+        "order": 8,
+        "page": "mimiclaw-008_memory_store.c.html",
+        "dependencies": [],
+        "original": "main/memory/memory_store.c",
+        "stage": 2,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          14
+        ],
+        "code": 129,
+        "includes": [
+          "main/memory/memory_store.h",
+          "main/memory/utf8_boundary.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h"
+        ],
+        "lines": [
+          45,
+          84,
+          97,
+          121
+        ]
+      },
+      {
+        "file": "main/memory/mem_level.h",
+        "order": 9,
+        "page": "mimiclaw-009_mem_level.h.html",
+        "dependencies": [],
+        "original": "main/memory/mem_level.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          2,
+          3,
+          6,
+          7,
+          9,
+          10,
+          11,
+          13,
+          14,
+          17
+        ],
+        "code": 10,
+        "includes": [],
+        "external": [
+          "esp_err.h"
+        ],
+        "lines": [
+          31
+        ]
+      },
+      {
+        "file": "main/tools/tool_registry.h",
+        "order": 10,
+        "page": "mimiclaw-010_tool_registry.h.html",
+        "dependencies": [],
+        "original": "main/tools/tool_registry.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          18
+        ],
+        "code": 29,
+        "includes": [],
+        "external": [
+          "esp_err.h"
+        ],
+        "lines": [
+          7,
+          11,
+          21,
+          49
+        ]
+      },
+      {
+        "file": "main/llm/llm_proxy.h",
+        "order": 11,
+        "page": "mimiclaw-011_llm_proxy.h.html",
+        "dependencies": [],
+        "original": "main/llm/llm_proxy.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "code": 38,
+        "includes": [
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_err.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          62,
+          70,
+          73,
+          90
+        ]
+      },
+      {
+        "file": "main/memory/profile_store.h",
+        "order": 12,
+        "page": "mimiclaw-012_profile_store.h.html",
+        "dependencies": [],
+        "original": "main/memory/profile_store.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3,
+          10,
+          13,
+          14,
+          15,
+          17,
+          18
+        ],
+        "code": 61,
+        "includes": [],
+        "external": [
+          "esp_err.h"
+        ],
+        "lines": [
+          89,
+          129
+        ]
+      },
+      {
+        "file": "main/memory/profile_store.c",
+        "order": 13,
+        "page": "mimiclaw-013_profile_store.c.html",
+        "dependencies": [
+          "experiments/memory-evidence/profile_bench.inc",
+          "experiments/memory-mechanism/selector.inc"
+        ],
+        "original": "main/memory/profile_store.c",
+        "stage": 2,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          13
+        ],
+        "code": 737,
+        "includes": [
+          "main/memory/profile_store.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h",
+          "esp_heap_caps.h"
+        ],
+        "lines": [
+          169,
+          234,
+          670,
+          734,
+          858
+        ]
+      },
+      {
+        "file": "main/memory/event_log.h",
+        "order": 14,
+        "page": "mimiclaw-014_event_log.h.html",
+        "dependencies": [],
+        "original": "main/memory/event_log.h",
+        "stage": 2,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3,
+          10,
+          13,
+          14,
+          15,
+          18
+        ],
+        "code": 19,
+        "includes": [],
+        "external": [
+          "esp_err.h"
+        ],
+        "lines": [
+          34,
+          46
+        ]
+      },
+      {
+        "file": "main/memory/event_log.c",
+        "order": 15,
+        "page": "mimiclaw-015_event_log.c.html",
+        "dependencies": [],
+        "original": "main/memory/event_log.c",
+        "stage": 2,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          13
+        ],
+        "code": 258,
+        "includes": [
+          "main/memory/event_log.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h",
+          "esp_heap_caps.h"
+        ],
+        "lines": [
+          159,
+          215,
+          268,
+          330
+        ]
+      },
+      {
+        "file": "main/memory/mem_level.c",
+        "order": 16,
+        "page": "mimiclaw-016_mem_level.c.html",
+        "dependencies": [],
+        "original": "main/memory/mem_level.c",
+        "stage": 3,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          14
+        ],
+        "code": 50,
+        "includes": [
+          "main/memory/mem_level.h",
+          "main/memory/profile_store.h",
+          "main/tools/tool_registry.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h"
+        ],
+        "lines": [
+          26,
+          55
+        ]
+      },
+      {
+        "file": "main/tools/tool_files.c",
+        "order": 17,
+        "page": "mimiclaw-017_tool_files.c.html",
+        "dependencies": [
+          "main/experiment_probe.h",
+          "main/tools/tool_files.h"
+        ],
+        "original": "main/tools/tool_files.c",
+        "stage": 3,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          6,
+          7,
+          9,
+          16
+        ],
+        "code": 259,
+        "includes": [
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_heap_caps.h",
+          "esp_log.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          19,
+          42,
+          57,
+          109,
+          127,
+          151,
+          159,
+          162
+        ]
+      },
+      {
+        "file": "main/tools/tool_memory.c",
+        "order": 18,
+        "page": "mimiclaw-018_tool_memory.c.html",
+        "dependencies": [
+          "main/tools/tool_memory.h"
+        ],
+        "original": "main/tools/tool_memory.c",
+        "stage": 3,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          14
+        ],
+        "code": 254,
+        "includes": [
+          "main/memory/profile_store.h",
+          "main/memory/event_log.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          93,
+          126,
+          212,
+          245
+        ]
+      },
+      {
+        "file": "main/tools/gpio_policy.c",
+        "order": 19,
+        "page": "mimiclaw-019_gpio_policy.c.html",
+        "dependencies": [
+          "main/tools/gpio_policy.h"
+        ],
+        "original": "main/tools/gpio_policy.c",
+        "stage": 3,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          6
+        ],
+        "code": 101,
+        "includes": [],
+        "external": [
+          "driver/gpio.h"
+        ],
+        "lines": [
+          13,
+          50,
+          86
+        ]
+      },
+      {
+        "file": "main/tools/tool_gpio.c",
+        "order": 20,
+        "page": "mimiclaw-020_tool_gpio.c.html",
+        "dependencies": [
+          "main/tools/tool_gpio.h",
+          "main/tools/gpio_policy.h"
+        ],
+        "original": "main/tools/tool_gpio.c",
+        "stage": 3,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          6
+        ],
+        "code": 160,
+        "includes": [
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "driver/gpio.h",
+          "esp_log.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          21,
+          75
+        ]
+      },
+      {
+        "file": "main/tools/tool_plan.c",
+        "order": 21,
+        "page": "mimiclaw-021_tool_plan.c.html",
+        "dependencies": [
+          "main/tools/tool_plan.h"
+        ],
+        "original": "main/tools/tool_plan.c",
+        "stage": 3,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          9
+        ],
+        "code": 142,
+        "includes": [
+          "main/tools/tool_registry.h"
+        ],
+        "external": [
+          "cJSON.h",
+          "esp_log.h",
+          "esp_heap_caps.h"
+        ],
+        "lines": [
+          47,
+          93,
+          130,
+          143
+        ]
+      },
+      {
+        "file": "main/tools/tool_registry.c",
+        "order": 22,
+        "page": "mimiclaw-022_tool_registry.c.html",
+        "dependencies": [
+          "main/experiment_probe.h",
+          "main/tools/tool_web_search.h",
+          "main/tools/tool_get_time.h",
+          "main/tools/tool_files.h",
+          "main/tools/tool_cron.h",
+          "main/tools/tool_gpio.h",
+          "main/tools/data/dataproc_tools.h",
+          "main/tools/tool_memory.h",
+          "main/tools/tool_lua.h",
+          "main/tools/tool_plan.h"
+        ],
+        "original": "main/tools/tool_registry.c",
+        "stage": 3,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          2,
+          6,
+          7,
+          9,
+          11
+        ],
+        "code": 470,
+        "includes": [
+          "main/tools/tool_registry.h",
+          "main/mimi_config.h",
+          "main/memory/mem_level.h"
+        ],
+        "external": [
+          "esp_random.h",
+          "nvs.h",
+          "esp_log.h",
+          "esp_log.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          109,
+          196,
+          210,
+          295,
+          442,
+          508,
+          513,
+          548,
+          550
+        ]
+      },
+      {
+        "file": "main/skills/skill_loader.c",
+        "order": 23,
+        "page": "mimiclaw-023_skill_loader.c.html",
+        "dependencies": [
+          "main/skills/skill_loader.h"
+        ],
+        "original": "main/skills/skill_loader.c",
+        "stage": 4,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3,
+          18
+        ],
+        "code": 126,
+        "includes": [
+          "main/tools/tool_registry.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h"
+        ],
+        "lines": [
+          71,
+          105
+        ]
+      },
+      {
+        "file": "main/agent/context_builder.c",
+        "order": 24,
+        "page": "mimiclaw-024_context_builder.c.html",
+        "dependencies": [
+          "main/experiment_probe.h",
+          "main/agent/context_builder.h",
+          "main/skills/skill_loader.h"
+        ],
+        "original": "main/agent/context_builder.c",
+        "stage": 4,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3,
+          13
+        ],
+        "code": 332,
+        "includes": [
+          "main/mimi_config.h",
+          "main/memory/memory_store.h",
+          "main/memory/utf8_boundary.h",
+          "main/tools/tool_registry.h",
+          "main/memory/profile_store.h",
+          "main/memory/mem_level.h",
+          "main/memory/event_log.h"
+        ],
+        "external": [
+          "esp_log.h"
+        ],
+        "lines": [
+          111,
+          360,
+          368,
+          377,
+          386,
+          394
+        ]
+      },
+      {
+        "file": "main/llm/llm_proxy.c",
+        "order": 25,
+        "page": "mimiclaw-025_llm_proxy.c.html",
+        "dependencies": [
+          "main/experiment_probe.h",
+          "main/proxy/http_proxy.h"
+        ],
+        "original": "main/llm/llm_proxy.c",
+        "stage": 4,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          4,
+          5,
+          8
+        ],
+        "code": 944,
+        "includes": [
+          "main/llm/llm_proxy.h",
+          "main/mimi_config.h"
+        ],
+        "external": [
+          "esp_log.h",
+          "esp_timer.h",
+          "esp_http_client.h",
+          "esp_crt_bundle.h",
+          "esp_heap_caps.h",
+          "nvs.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          118,
+          384,
+          576,
+          716,
+          758,
+          817,
+          926,
+          965,
+          1044,
+          1147
+        ]
+      },
+      {
+        "file": "main/agent/agent_loop.h",
+        "order": 26,
+        "page": "mimiclaw-026_agent_loop.h.html",
+        "dependencies": [],
+        "original": "main/agent/agent_loop.h",
+        "stage": 5,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "code": 7,
+        "includes": [],
+        "external": [
+          "esp_err.h"
+        ],
+        "lines": [
+          14
+        ]
+      },
+      {
+        "file": "main/agent/agent_loop.c",
+        "order": 27,
+        "page": "mimiclaw-027_agent_loop.c.html",
+        "dependencies": [
+          "main/agent/context_builder.h",
+          "main/gateway/ws_server.h",
+          "main/gateway/activity.h"
+        ],
+        "original": "main/agent/agent_loop.c",
+        "stage": 5,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "code": 515,
+        "includes": [
+          "main/agent/agent_loop.h",
+          "main/mimi_config.h",
+          "main/bus/message_bus.h",
+          "main/llm/llm_proxy.h",
+          "main/memory/session_mgr.h",
+          "main/tools/tool_registry.h"
+        ],
+        "external": [
+          "freertos/FreeRTOS.h",
+          "freertos/task.h",
+          "esp_log.h",
+          "esp_timer.h",
+          "esp_heap_caps.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          151,
+          176,
+          206,
+          369,
+          406,
+          432,
+          462,
+          497,
+          547,
+          556,
+          572,
+          590,
+          639
+        ]
+      },
+      {
+        "file": "main/gateway/ws_server.c",
+        "order": 28,
+        "page": "mimiclaw-028_ws_server.c.html",
+        "dependencies": [
+          "main/gateway/ws_server.h",
+          "main/gateway/activity.h"
+        ],
+        "original": "main/gateway/ws_server.c",
+        "stage": 5,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          3
+        ],
+        "code": 326,
+        "includes": [
+          "main/mimi_config.h",
+          "main/bus/message_bus.h"
+        ],
+        "external": [
+          "freertos/FreeRTOS.h",
+          "freertos/queue.h",
+          "esp_log.h",
+          "esp_http_server.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          133,
+          281,
+          336
+        ]
+      },
+      {
+        "file": "main/channels/telegram/telegram_bot.c",
+        "order": 29,
+        "page": "mimiclaw-029_telegram_bot.c.html",
+        "dependencies": [
+          "main/channels/telegram/telegram_bot.h",
+          "main/proxy/http_proxy.h"
+        ],
+        "original": "main/channels/telegram/telegram_bot.c",
+        "stage": 5,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          11,
+          15,
+          17
+        ],
+        "code": 601,
+        "includes": [
+          "main/mimi_config.h",
+          "main/bus/message_bus.h"
+        ],
+        "external": [
+          "esp_log.h",
+          "esp_timer.h",
+          "esp_http_client.h",
+          "esp_crt_bundle.h",
+          "nvs.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          400,
+          503
+        ]
+      },
+      {
+        "file": "main/cron/cron_service.c",
+        "order": 30,
+        "page": "mimiclaw-030_cron_service.c.html",
+        "dependencies": [
+          "main/cron/cron_service.h"
+        ],
+        "original": "main/cron/cron_service.c",
+        "stage": 5,
+        "category": "保障",
+        "core": true,
+        "topics": [
+          11,
+          15,
+          17
+        ],
+        "code": 340,
+        "includes": [
+          "main/mimi_config.h",
+          "main/bus/message_bus.h"
+        ],
+        "external": [
+          "freertos/FreeRTOS.h",
+          "freertos/task.h",
+          "esp_log.h",
+          "esp_random.h",
+          "cJSON.h"
+        ],
+        "lines": [
+          263
+        ]
+      },
+      {
+        "file": "main/mimi.c",
+        "order": 31,
+        "page": "mimiclaw-031_mimi.c.html",
+        "dependencies": [
+          "main/wifi/wifi_manager.h",
+          "main/channels/telegram/telegram_bot.h",
+          "main/channels/feishu/feishu_bot.h",
+          "main/gateway/ws_server.h",
+          "main/cli/serial_cli.h",
+          "main/proxy/http_proxy.h",
+          "main/cron/cron_service.h",
+          "main/heartbeat/heartbeat.h",
+          "main/skills/skill_loader.h",
+          "main/onboard/wifi_onboard.h"
+        ],
+        "original": "main/mimi.c",
+        "stage": 5,
+        "category": "闭环",
+        "core": true,
+        "topics": [
+          10,
+          14
+        ],
+        "code": 166,
+        "includes": [
+          "main/mimi_config.h",
+          "main/bus/message_bus.h",
+          "main/llm/llm_proxy.h",
+          "main/agent/agent_loop.h",
+          "main/memory/memory_store.h",
+          "main/memory/profile_store.h",
+          "main/memory/mem_level.h",
+          "main/memory/event_log.h",
+          "main/memory/session_mgr.h",
+          "main/tools/tool_registry.h"
+        ],
+        "external": [
+          "freertos/FreeRTOS.h",
+          "freertos/task.h",
+          "esp_log.h",
+          "esp_event.h",
+          "esp_system.h",
+          "esp_heap_caps.h",
+          "esp_spiffs.h",
+          "nvs_flash.h"
+        ],
+        "lines": [
+          59,
+          65,
+          84,
+          103,
+          135,
+          151,
+          186,
+          192
+        ]
+      },
+      {
+        "file": "test/host/test_session.c",
+        "order": 32,
+        "page": "mimiclaw-032_test_session.c.html",
+        "dependencies": [],
+        "original": "test/host/test_session.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          16,
+          18
+        ],
+        "code": 81,
+        "includes": [
+          "main/memory/session_mgr.h"
+        ],
+        "external": [],
+        "lines": [
+          14,
+          75
+        ]
+      },
+      {
+        "file": "test/host/test_memory_store.c",
+        "order": 33,
+        "page": "mimiclaw-033_test_memory_store.c.html",
+        "dependencies": [
+          "test/host/shim/mimi_config.h"
+        ],
+        "original": "test/host/test_memory_store.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          16
+        ],
+        "code": 61,
+        "includes": [
+          "main/memory/memory_store.h"
+        ],
+        "external": [],
+        "lines": [
+          30
+        ]
+      },
+      {
+        "file": "test/host/test_mem_level.c",
+        "order": 34,
+        "page": "mimiclaw-034_test_mem_level.c.html",
+        "dependencies": [],
+        "original": "test/host/test_mem_level.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          17
+        ],
+        "code": 107,
+        "includes": [
+          "main/memory/mem_level.h",
+          "main/memory/profile_store.h"
+        ],
+        "external": [],
+        "lines": [
+          31
+        ]
+      },
+      {
+        "file": "test/host/test_profile_store.c",
+        "order": 35,
+        "page": "mimiclaw-035_test_profile_store.c.html",
+        "dependencies": [],
+        "original": "test/host/test_profile_store.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          18
+        ],
+        "code": 650,
+        "includes": [
+          "main/memory/profile_store.h"
+        ],
+        "external": [],
+        "lines": [
+          756
+        ]
+      },
+      {
+        "file": "test/host/test_event_log.c",
+        "order": 36,
+        "page": "mimiclaw-036_test_event_log.c.html",
+        "dependencies": [],
+        "original": "test/host/test_event_log.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          18
+        ],
+        "code": 153,
+        "includes": [
+          "main/memory/event_log.h"
+        ],
+        "external": [],
+        "lines": [
+          31
+        ]
+      },
+      {
+        "file": "test/host/test_skills.c",
+        "order": 37,
+        "page": "mimiclaw-037_test_skills.c.html",
+        "dependencies": [
+          "test/host/shim/mimi_config.h",
+          "test/host/shim/esp_log.h"
+        ],
+        "original": "test/host/test_skills.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          18
+        ],
+        "code": 56,
+        "includes": [
+          "main/tools/tool_registry.h",
+          "main/skills/skill_loader.c"
+        ],
+        "external": [],
+        "lines": [
+          32
+        ]
+      },
+      {
+        "file": "test/host/test_context.c",
+        "order": 38,
+        "page": "mimiclaw-038_test_context.c.html",
+        "dependencies": [
+          "main/agent/context_builder.h",
+          "test/host/shim/mimi_config.h"
+        ],
+        "original": "test/host/test_context.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          15,
+          18
+        ],
+        "code": 87,
+        "includes": [
+          "main/memory/memory_store.h",
+          "main/memory/profile_store.h",
+          "main/memory/event_log.h"
+        ],
+        "external": [],
+        "lines": [
+          49,
+          62,
+          75,
+          87
+        ]
+      },
+      {
+        "file": "test/host/test_delivery.c",
+        "order": 39,
+        "page": "mimiclaw-039_test_delivery.c.html",
+        "dependencies": [],
+        "original": "test/host/test_delivery.c",
+        "stage": 6,
+        "category": "验证",
+        "core": true,
+        "topics": [
+          15,
+          17
+        ],
+        "code": 145,
+        "includes": [
+          "main/bus/message_bus.h",
+          "main/channels/telegram/telegram_bot.c",
+          "main/cron/cron_service.c"
+        ],
+        "external": [],
+        "lines": [
+          60,
+          74,
+          89,
+          103,
+          111
         ]
       }
     ]

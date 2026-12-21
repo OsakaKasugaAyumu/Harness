@@ -130,3 +130,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.9rem/1.7 var(--code);color
 #run h3 a{font:600 .86rem/1.7 var(--ui)}
 @media(max-width:44rem){.step dl>div{grid-template-columns:minmax(0,1fr)}.step dd{font-size:.87rem}}
 
+@media(min-width:55rem){.pair{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:44.01rem) and (max-width:54.99rem){.pair>.choice:last-child{grid-column:1/-1}}
+.path{display:block;line-height:2.1}
+.path a{display:inline-block}
+.choice h3{font-size:1.21rem}
+.choice summary{font-size:.88rem}
+.choice details{border-top:1px solid var(--line);padding-top:.55rem}
+.choice details p{margin-top:.4rem}
+.num{font:600 .84rem var(--code);margin-right:.45rem}
+.step .hint{margin:.2rem 0;color:var(--ink)}
+

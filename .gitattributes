@@ -1,5 +1,6 @@
-hax/* -text
-agentc/* -text
+hax/** -text
+agentc/** -text
+mimiclaw/** -text
 *.html text eol=lf
 *.css text eol=lf
 *.js text eol=lf

@@ -1,0 +1,22 @@
+{
+  "configurations": [
+    {
+      "name": "AgentC",
+      "includePath": [
+        "${workspaceFolder}/include",
+        "${workspaceFolder}/src",
+        "${workspaceFolder}/build"
+      ],
+      "browse": {
+        "path": [
+          "${workspaceFolder}/include",
+          "${workspaceFolder}/src",
+          "${workspaceFolder}/build"
+        ],
+        "limitSymbolsToIncludedHeaders": true
+      },
+      "cStandard": "c23"
+    }
+  ],
+  "version": 4
+}
