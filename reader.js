@@ -18,7 +18,7 @@ if (search) {
     let visible = 0;
     for (const row of rows) {
       const hay = (row.textContent+' '+row.dataset.text).toLowerCase();
-      row.hidden = (filter!=='全部' && row.dataset.type!==filter) || !query.every(t=>hay.includes(t));
+      row.hidden = (filter==='核心' ? row.dataset.core!=='1' : filter!=='全部' && row.dataset.type!==filter) || !query.every(t=>hay.includes(t));
       if (!row.hidden) visible++;
     }
     for (const stage of stages) {

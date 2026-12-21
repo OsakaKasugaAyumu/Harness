@@ -115,3 +115,18 @@ aside .group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .5
  .source.soft .row{padding:.08rem 0}
 }
 
+.primary{color:#fff;background:var(--green);padding:.42rem .9rem;text-decoration:none;border-radius:.15rem}
+.primary:hover{color:#fff;background:var(--terra)}
+.step dd,.focus{font:.94rem/2 var(--code)}
+.step dd a{display:inline-block;max-width:100%}
+.step dl>div{grid-template-columns:5.5rem minmax(0,1fr)}
+.step:target h2{color:var(--green)}
+.focus{font:.9rem/1.9 var(--ui);padding:.6rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.focus div a:not(:first-child){font-family:var(--code);white-space:nowrap}
+.walk{border-top:1px solid var(--line);padding:.65rem 0 0}
+.walk summary{font-weight:600;font-size:1rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.9rem/1.7 var(--code);color:#153a35;background:var(--tint);padding:.85rem}
+#run h3{margin-top:1rem;font-size:1.12rem}
+#run h3 a{font:600 .86rem/1.7 var(--ui)}
+@media(max-width:44rem){.step dl>div{grid-template-columns:minmax(0,1fr)}.step dd{font-size:.87rem}}
+
